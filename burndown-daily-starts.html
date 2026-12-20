@@ -1,0 +1,334 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>サンプル版 テスト予実管理</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6fa;color:#193250;font:14px/1.6 system-ui;margin:0;font-variant-numeric:tabular-nums}main{max-width:1140px;margin:auto;padding:30px 3%}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}h1,h2{margin:0 auto 0 0;font-size:26px}h2{font-size:17px}button,input{font:inherit;color:inherit;border-radius:7px;background:white;border:1px solid #ccd7e4;padding:6px 10px}button{cursor:pointer;font-weight:600}button:hover{border-color:#278584}nav{margin:20px 0;gap:5px}nav button{background:none;border:0;padding:8px 14px}.on{background:#193250;color:white}article,section,.bar{background:white;border:1px solid #dde5ee;border-radius:14px;padding:17px}.bar{padding:12px 16px;gap:16px}label{white-space:nowrap}input[type=number]{width:76px;text-align:right}#cards{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}article{border-top:3px solid var(--c)}strong{font-size:31px}small,p,footer{color:#566c82;font-size:12px}b{margin-left:auto;color:var(--c);background:#eef6f7;border-radius:7px;padding:3px 9px}.warn{color:#ae481a;background:#fff3e3}svg{width:100%;display:block}text{font:12px system-ui;fill:#506680}.key{text-align:center;font-size:12px}i{display:inline-block;width:25px;border-top:2px dashed #879ab1;vertical-align:middle;margin:0 5px 0 12px}i+i{border-top:3px solid var(--c)}table{border-collapse:collapse;width:100%;text-align:center;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid #e3ebf2}th{background:#f2f6fa;font-size:13px}td input{background:#f5f9ff;color:#155699}td:nth-child(2),td:nth-child(6){border-left:1px solid #e3ebf2}tr:hover{background:#f5f9fc}footer{margin:12px 0}#note{padding:6px}#err{color:#ae481a}
+@media(max-width:750px){#cards{grid-template-columns:1fr}main{padding:14px 9px}h1{width:100%;font-size:22px}nav button{padding:7px;font-size:13px}article,section{padding:11px}td:first-child{position:sticky;left:0;background:white}}
+#graph{margin:15px 0}#cards{margin:0 0 14px}article{background:#f7f9fc;border-radius:9px;padding:10px 14px}article h2{color:var(--c)}.legend{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin:8px auto}.legend label{display:flex;align-items:center;cursor:pointer;font-size:13px}.legend input{accent-color:var(--ink)}.legend span{border-top:3px solid var(--ink);width:26px;margin:0 6px}.legend .actual{border-top-style:dotted}.legend label:has(input:not(:checked)){opacity:.55}#plot{overflow:auto}#plot svg{min-width:540px}#plot text{font-size:14px}@media(max-width:750px){.legend{display:grid;grid-template-columns:auto auto}#plot svg{min-width:0}#cards{gap:6px}strong{font-size:22px}}
+[hidden]{display:none!important}#overview button{color:#245387;padding:4px 9px}#overview td{padding:10px 6px}#overview th{padding:8px}#overview tr:last-child td{font-weight:bold;background:#eef4f9}#overview{overflow:auto}#explain{margin:8px 0 0}#note{font-size:13px;background:transparent;color:#566c82}nav button{padding:8px 10px}.variance{border-top:1px solid #dce6ed;margin-top:6px;padding-top:7px}.variance b{font-size:16px}#explain{color:#455d76}#err{white-space:pre-line}#bulk{margin-top:10px}#sheet{overflow:auto;max-height:65vh;scroll-padding-top:46px;border:1px solid #dce4ed;border-radius:10px}#sheet table{margin:0;border-collapse:separate;border-spacing:0}#sheet th{position:sticky;top:0;z-index:3;padding:10px 5px}#sheet td{padding:4px}#sheet .begin td{border-top:2px solid #9fb4cb}#sheet input{width:94px;padding:5px 8px;border:1px solid #9bb8d3;background:#f5faff}#sheet input:focus{outline:2px solid #1575ae;background:white}#sheet tr:focus-within td{background:#f0f8fc}#sheet th:nth-child(5){background:#dcf5ee;color:#007665}#sheet th:nth-child(6){background:#e7ebff;color:#414fb1}#sheet input.gap{background:#fff2db;border-color:#ba7127}#jump button{font-size:13px}#bulkmsg{color:#a74d13;white-space:normal}#sheet td:nth-child(n+5){color:#526a81}#sheet td:first-child{font-weight:600}#sheet td:nth-child(2){border:none;border-bottom:1px solid #e3ebf2}#sheet td{scroll-margin-top:44px}@media(max-width:650px){#sheet input[type=number]{width:67px;font-size:16px;padding:4px}#sheet td,#sheet th{font-size:12px;padding:4px}#jump{gap:3px}#jump button{padding:6px}#bulk{padding:8px}}
+#bulk select{font:inherit;padding:7px;border:1px solid #bfcedc;color:#193250;background:white;border-radius:6px}#clearBulk{color:#a63923;border-color:#e0b7ae}#targets td{padding:5px}#targets input[type=number]{width:112px}#targets small{margin:0 8px;display:inline-block;min-width:110px;text-align:left}#targets button{font-size:12px;padding:5px}#targets button:disabled{opacity:.45;cursor:default}#targets .issue{color:#ae481a;font-weight:600}#sheet input[data-j="0"],#sheet input[data-j="1"]{background:#fffaec;border-color:#d6c398}#sheet th:nth-child(3),#sheet th:nth-child(4){background:#fff0cc;color:#755113}#bulk .controls{border-top:1px solid #dde6ee;padding:14px 0;margin-top:12px}#bulkmsg:empty{display:none}#targets input::placeholder{color:#53697a}#targets td:first-child{font-weight:600}#bulk .rowscroll{overflow:auto}#bulk summary{cursor:pointer;font-weight:600}#bulk details{margin:12px 0}#bulk input:invalid{outline:2px solid #c45d3d}#schedule input{padding:4px 7px}#schedule button{font-size:12px;padding:5px 8px}#schedule td:first-child{font-weight:600}#schedule input[type=checkbox]{width:17px;height:17px;accent-color:#08786d}#period{font-size:14px;color:#365069}#detail summary{cursor:pointer;font-weight:600;font-size:16px}#detail table{margin-top:12px}#rows td:nth-child(4),#rows td:nth-child(8){font-weight:650;color:#184d70}#rows tr:nth-child(even){background:#f5f8fb}#settings{padding:10px 16px}#note:empty{display:none}#offpanel{background:#f3f7fa;border-radius:10px;padding:14px;margin:14px 0}#offpanel input{accent-color:#057e76}#offList button{margin:8px 6px 0 0;font-size:12px}#overlap{margin:8px auto;color:#814719;font-size:13px}#overlap summary{cursor:pointer}#overlap table{color:#193250}#targets small{min-width:0}#sheet td.over{background:#ffefd0;color:#80470b}#graph{overflow:auto}#sharedDays{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;color:#754a14}#sharedDays button{font-size:13px;color:#714111;background:#fff4da;border-color:#efcf90}#sheet .slot{height:43px;display:flex;justify-content:center;align-items:center;gap:4px}#sheet .slot+.slot{border-top:1px solid #e3e9ee}#sheet #entries td{padding:0 5px}#entries .slot label{font-size:13px;min-width:78px;border-left:4px solid var(--tone);background:#f1f5fa;border-radius:4px;padding:3px 6px}#sheet .over small{display:block;font-size:11px;color:#80511b}#sheet .slot.lit{background:#daecf9}#sheet .slot:focus-within{background:#daecf9}#sheet .over{font-weight:650}#sheet td:first-child,#sheet th:first-child{position:sticky;left:0;z-index:2;background:#fff}#sheet th:first-child{background:#f2f6fa;z-index:5}#sheet input{scroll-margin:50px 10px 6px 100px}#sheet tr.shared td:first-child{background:#fffbef}#sheet tr.shared td.over{background:#ffedc7}#sheet tr.shared td{border-bottom-color:#ebcd96}</style>
+<main><header><h1>テストのバーンダウン</h1><button id=save>データを保存</button><button id=load>読み込み</button><input hidden type=file id=file accept=".json"></header>
+<nav id=tabs></nav><div id=note class=warn>日程・休日・総件数・日別の予定と実績は「予実一括入力」で変更できます。</div>
+<section id=bulk hidden><div class=row><h2>スプリント別の日程</h2><button id=clearOpen>一括初期化</button></div>
+<div id=clearPanel hidden class="row controls"><label>対象 <select id=scope><option value="all">全スプリント</option><option value="0">sprint01</option><option value="1">sprint02</option><option value="2">sprint03</option><option value="3">sprint04</option></select></label>
+<label>項目 <select id=what><option value="actual">実績のみ</option><option value="plan">日別予定のみ</option><option value="targets">総件数の指定のみ</option><option value="counts">予定・実績・総件数</option><option value="full">日程と全件数（共通の休日は保持）</option></select></label><button id=clearBulk>初期化を確認</button><button id=closeClear>閉じる</button></div>
+<p>設計と実施の開始予定日をそれぞれ指定します。作業日数（1〜90日）は両工程で共通です。休日は翌作業日へ繰り越します。開始日を変えると、その工程の予定と実績が作業日の順番を保って移動します。</p>
+<div class=rowscroll><table><thead><tr><th>スプリント</th><th>設計開始予定日</th><th>実施開始予定日</th><th>作業日数</th><th>土日を除く</th><th>設計最終日</th><th>実施最終日</th></tr></thead><tbody id=schedule></tbody></table></div>
+<div id=offpanel><div class=row><h2>共通の休日</h2><label><input type=checkbox id=jp> 日本の祝日・振替休日などを除く</label></div>
+<p>祝日の自動除外は2026・2027年に対応しています。ほかの年の祝日や会社の休業日は下で追加してください。 <a target="_blank" rel="noopener" href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府の祝日一覧</a></p>
+<div class=row><label>休業日 <input type=date id=fromDay max="9999-12-31"></label><label>終了日（任意） <input type=date id=toDay max="9999-12-31"></label><button id=addOff>追加</button></div><div id=offList></div></div>
+<div class="row controls"><h2>スプリント別の総件数</h2></div><p>総件数が空欄の場合は日別予定の合計を使います。総件数や日数を変更すると、その工程の予定を作業日に均等配分します。日別に手動調整した予定も再配分されます。実績は保持します。</p>
+<div class=rowscroll><table><thead><tr><th>スプリント</th><th>設計総件数</th><th>実施総件数</th></tr></thead><tbody id=targets></tbody></table></div>
+<div class="row controls"><h2>日別の予実（件）</h2><div class=row id=jump></div></div>
+<p>黄色い欄に予定、青い欄に当日の実績を入力します。実績がない日は 0、未報告の日は空欄にします。重複日は日付を1回だけ表示します。各欄の上下の並びは左端のスプリント名と対応します。「―」は工程の期間外です。</p>
+<div id=sharedDays></div><p role=status id=bulkmsg></p><div id=sheet><table><thead><tr><th>スプリント</th><th>作業日</th><th>設計予定</th><th>実施予定</th><th>設計実績</th><th>実施実績</th><th>設計残</th><th>実施残</th></tr></thead><tbody id=entries></tbody></table></div>
+<small>Enter で同じスプリントの次の作業日に移動します。Excelからはスプリントごとに、表と同じ順番で最大4列を貼り付けられます。総件数は4スプリント分の2列を貼り付けられます。期間外は空欄にしてください。空欄はスキップします。</small></section>
+<div id=settings class="bar row"><span id=period></span></div>
+<section id=graph><div id=cards></div><div class=row><h2 id=caption></h2><small>凡例で表示する線を選択できます</small></div><div class=legend id=legend></div><small id=same></small><div id=plot></div><div id=overlap></div><p id=explain></p></section><section id=overview></section><section id=detail><div id=err role=status></div><details><summary id=title></summary><div style="overflow:auto"><table><thead><tr><th rowspan=2>作業日</th><th colspan=4 style="background:#def4ef;color:#08766c">テスト設計（件）</th><th colspan=4 style="background:#e9edff;color:#4859ba">テスト実施（件）</th></tr><tr id=cols></tr></thead><tbody id=rows></tbody></table></div></details></section>
+<footer id=foot><span id=status></span> 「データを保存」で4スプリント分をJSON形式で書き出せます。日数を短くすると範囲外の入力は集計から外れ、日数を戻すと再表示されます。</footer></main>
+<script>
+const $=x=>document.getElementById(x),names=['sprint01','sprint02','sprint03','sprint04'],key='bdDailyStartsV1',blank=()=>({start:'',runStart:'',days:10,week:true,r:Array.from({length:90},()=>[null,null,null,null])})
+function sample(i){
+const [start,dp,da,ep,ea]=[
+['2026-06-01',[16,16,15,13,12,10,8,6,4,0],[12,14,17,16,13,12,8,5,3,0],[0,4,8,10,12,14,14,14,12,12],[0,3,7,10,10,13,17,15,14,11]],
+['2026-06-15',[20,20,18,16,14,12,10,6,4,0],[17,17,15,14,12,10,9],[0,5,10,12,15,18,18,16,14,12],[0,3,8,11,12,14,15]],
+['2026-06-29',[12,12,11,10,10,9,8,5,3,0],[15,14,12,11,10,9],[0,4,7,8,9,10,11,11,10,10],[0,5,9,11,12,11]],
+['2026-07-09',[18,16,16,15,13,12,10,6,4,0],[19,17,18,15,14],[0,6,9,12,13,14,15,15,14,12],[0,4,7,9,10]]
+][i],o=blank();o.start=o.runStart=start;dp.forEach((v,k)=>o.r[k]=[v,da[k]??null,ep[k],ea[k]??null]);o.targets=[0,2].map(j=>o.r.reduce((a,row)=>a+(row[j]??0),0));[0,1].forEach(j=>spread(o,j));return o}
+function spread(o,j){
+let t=o.targets?.[j];if(t==null)return
+for(let d=0;d<o.days;d++)o.r[d][j*2]=Math.round((d+1)*t/o.days)-Math.round(d*t/o.days)}
+let data=names.map((_,i)=>sample(i)),idx=-1,s,dates=[]
+function valid(a){return Array.isArray(a)&&a.length===4&&a.every(o=>o&&(o.targets===undefined||Array.isArray(o.targets)&&o.targets.length===2&&o.targets.every(v=>v===null||Number.isInteger(v)&&v>=0&&v<=999999))&&Number.isInteger(o.days)&&o.days>=1&&o.days<=90&&typeof o.week==='boolean'&&typeof o.start==='string'&&(!o.start||(/^\d{4}-\d\d-\d\d$/.test(o.start)&&!isNaN(Date.parse(o.start))))&&(o.runStart===undefined||typeof o.runStart==='string'&&(!o.runStart||(/^\d{4}-\d\d-\d\d$/.test(o.runStart)&&!isNaN(Date.parse(o.runStart)))))&&Array.isArray(o.r)&&o.r.length===90&&o.r.every(r=>Array.isArray(r)&&r.length===4&&r.every(n=>n===null||Number.isInteger(n)&&n>=0&&n<=999999)))}
+let jp=true,closed=[]
+const holidays=new Set(['01-01 01-12 02-11 02-23 03-20 04-29 05-03 05-04 05-05 05-06 07-20 08-11 09-21 09-22 09-23 10-12 11-03 11-23','01-01 01-11 02-11 02-23 03-21 03-22 04-29 05-03 05-04 05-05 07-19 08-11 09-20 09-23 10-11 11-03 11-23'].flatMap((list,i)=>list.split(' ').map(d=>(2026+i)+'-'+d)))
+function pack(){return JSON.stringify({data,jp,closed})}
+function parseConfig(a){
+if(Array.isArray(a))a={data:a,jp:false,closed:[]}
+if(!a||!valid(a.data)||typeof a.jp!=='boolean'||!Array.isArray(a.closed)||!a.closed.every(v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x))&&v[0]<=v[1]))throw Error()
+a.data.forEach(o=>o.runStart??=o.start);return a}
+try{let a=parseConfig(JSON.parse(localStorage.getItem(key)));({data,jp,closed}=a)}catch{}
+function store(){try{localStorage.setItem(key,pack());$('status').textContent='ブラウザに保存済み。'}catch{$('status').textContent='自動保存できません。手動で保存してください。'}}
+$('cols').innerHTML='<th>予定</th><th>実績</th><th>予定残</th><th>実績残</th>'.repeat(2)
+function dateKeys(o,j=0){let start=j?o.runStart:o.start
+if(!start)return Array.from({length:o.days},(_,i)=>'~'+data.indexOf(o)+'-'+String(i+1).padStart(2,'0'))
+let d=new Date(start+'T00:00:00Z'),keys=[]
+while(keys.length<o.days){
+let key=d.toISOString().split('T')[0],skip=closed.find(([a,b])=>a<=key&&key<=b)
+if(skip)d=new Date(skip[1]+'T00:00:00Z')
+else if(!(jp&&holidays.has(key))&&!(o.week&&[0,6].includes(d.getUTCDay())))keys.push(key)
+d.setUTCDate(d.getUTCDate()+1)}
+return keys}
+function dateLabel(x){if(x.startsWith('~'))return +x.slice(-2)+'日目'
+let d=new Date(x+'T00:00:00Z');return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' ('+'日月火水木金土'[d.getUTCDay()]+')'}
+let work=[]
+function rebuild(){
+work=data.map(o=>[dateKeys(o,0),dateKeys(o,1)])
+lanes=work.map(pair=>[...new Set(pair.flat())].sort())}
+function dayIndex(i,d,j){return work[i][j%2].indexOf(lanes[i][d])}
+function firstInput(i,d){let p=dayIndex(i,d,0)<0?1:0;return cellId(i,dayIndex(i,d,p),p)}
+function periodText(i,p){let keys=work[i][p];return (p?'実施':'設計')+'　'+(keys[0].startsWith('~')?'開始日未設定':keys[0]+' 〜 '+keys.at(-1))}
+$('jp').onchange=()=>{jp=$('jp').checked;buildEntries();store()}
+$('addOff').onclick=()=>{
+let a=$('fromDay').value,b=$('toDay').value||a
+if(!a||a>b||b>'9998-12-31'||!$('fromDay').checkValidity()||!$('toDay').checkValidity()){alert('休業日と、その日以降の終了日を指定してください。');return}
+if(!closed.some(t=>t[0]===a&&t[1]===b))closed.push([a,b])
+closed.sort();$('fromDay').value=$('toDay').value='';buildEntries();store()}
+$('offList').onclick=e=>{let i=e.target.dataset.remove;if(i==null)return;closed.splice(+i,1);buildEntries();store()}
+function budget(o,j){
+let rows=o.r.slice(0,o.days),planned=rows.reduce((t,r)=>t+(r[2*j]??0),0),target=o.targets?.[j],total=target??planned,hasPlan=rows.some(r=>r[2*j]!=null)
+return {planned,total,hasPlan,ok:target!=null||hasPlan,delta:total-planned}}
+let axis=[],positions=[],lanes=[]
+function timeline(){
+rebuild();axis=[...new Set(lanes.flat())].sort()
+positions=lanes.map(keys=>keys.map(x=>axis.indexOf(x)))
+dates=axis.map(x=>x.startsWith('~')?'S'+(+x[1]+1)+'-'+Number(x.slice(-2)):dateLabel(x))
+s={days:axis.length,start:true}
+let shared=[]
+axis.forEach((x,m)=>{
+let active=positions.map((p,i)=>[i,p.indexOf(m)]).filter(t=>t[1]>=0)
+if(active.length<2)return
+let totals=[0,2].map(k=>active.reduce((sum,[i,d])=>sum+(data[i].r[dayIndex(i,d,k/2)]?.[k]??0),0))
+shared.push('<tr><td>'+x+'</td><td>'+active.map(([i])=>names[i]).join('、')+'</td><td>'+totals[0]+'</td><td>'+totals[1]+'</td></tr>')})
+$('overlap').innerHTML=shared.length?'<details><summary>同時に稼働する日が '+shared.length+' 日あります。日別の合計予定を表示</summary><div class=rowscroll><table><tr><th>日付</th><th>対象</th><th>設計予定（件）</th><th>実施予定（件）</th></tr>'+shared.join('')+'</table></div></details>':''
+}
+function show(){
+$('save').hidden=$('load').hidden=idx>=0
+$('status').hidden=idx>=0
+$('foot').hidden=idx>=0
+$('bulk').hidden=idx!==-2
+$('graph').hidden=idx===-2
+$('detail').hidden=$('settings').hidden=idx<0
+$('overview').hidden=$('explain').hidden=idx!==-1
+s=data[idx];$('tabs').innerHTML='<button data-i="-1" class="'+(idx===-1?'on':'')+'">全体</button><button data-i="-2" class="'+(idx===-2?'on':'')+'">予実一括入力</button>'+names.map((x,i)=>'<button class="'+(idx===i?'on':'')+'" data-i="'+i+'">'+x+'</button>').join('')
+if(idx===-2){buildEntries();return}
+$('overlap').hidden=idx!==-1
+if(idx<0){timeline();draw();return}
+$('title').textContent=names[idx]+'　日別の進捗（件）'
+
+rebuild();s={days:lanes[idx].length,start:true};dates=lanes[idx].map(x=>x.startsWith('~')?'未定'+Number(x.slice(-2)):dateLabel(x))
+$('period').textContent=names[idx]+'　'+periodText(idx,0)+'　／　'+periodText(idx,1)+'　各'+data[idx].days+'作業日'
+$('rows').innerHTML=dates.map((x,i)=>'<tr><td>'+x+'</td>'+[0,2].map(j=>[j,j+1].map(k=>'<td>'+(data[idx].r[dayIndex(idx,i,j/2)]?.[k]??'–')+'</td>').join('')+'<td></td><td></td>').join('')+'</tr>').join('')
+draw()}
+function draw(){if(idx===-2)return;if(idx<0)return overall()
+let warnings=[],series=[]
+$('cards').innerHTML=['テスト設計','テスト実施'].map((name,j)=>{
+let o=data[idx],c=j?'#5364d8':'#00877e',{total,ok,delta,planned,hasPlan}=budget(o,j),P=[total],A=[total],n=0,gap=-1,done=0
+if(delta)warnings.push(name+'の日別予定は合計 '+planned+' 件です。総件数に対して '+Math.abs(delta)+' 件'+(delta>0?'未配分です。':'超過しています。'))
+for(let i=0;i<s.days;i++){
+let d=dayIndex(idx,i,j),row=o.r[d],actual=row?.[2*j+1]
+P.push(P[i]-(row?.[2*j]??0))
+if(row&&actual==null&&gap<0)gap=i
+if(row&&gap<0){done+=actual;A.push(total-done);n=i+1}else A.push(null)
+let cells=$('rows').rows[i].cells;cells[3+j*4].textContent=ok&&row?P[i+1]:'–';cells[4+j*4].textContent=ok?(A[i+1]??'–'):'–'}
+let diff=P[n]-A[n]
+if(gap>=0&&o.r.slice(dayIndex(idx,gap,j)+1,o.days).some(r=>r[2*j+1]!=null))warnings.push(name+'の'+dates[gap]+'の実績が空欄です。集計はその前日までです。')
+if(ok&&A[n]<0)warnings.push(name+'の完了数が予定総数を超えています。')
+if(!ok&&n)warnings.push(name+'の予定を入力してください。')
+series.push({name,c,ok,P,A,n,total})
+return '<article style="--c:'+c+'"><div class=row><h2>'+name+'</h2><small>'+(n?dates[n-1]+' 時点':'実績未入力')+'</small></div><div class=row>残り <strong>'+(ok?A[n]:'–')+'</strong> 件 <small>／ 全 '+(ok?total:'–')+' 件</small><b class="'+(diff<0?'warn':'')+'">'+(!hasPlan||!n?'比較待ち':diff===0?'予定どおり':Math.abs(diff)+'件'+(diff<0?'遅れ':'先行'))+'</b></div></article>'}).join('')
+$('err').textContent=warnings.join('　')
+render(series)}
+function overall(){
+const sums=[[],[],[],[],[]],issues=[]
+if(axis.some(x=>x.startsWith('~')))issues.push('開始日未設定の工程は末尾に別枠で表示')
+if(jp&&axis.some(x=>!x.startsWith('~')&&!/^202[67]/.test(x)))issues.push('2026・2027年以外の祝日は手動登録が必要です')
+let series=['テスト設計','テスト実施'].map((name,j)=>{
+let c=j?'#5364d8':'#00877e',k=j*2,budgets=data.map(o=>budget(o,j)),total=budgets.reduce((v,b)=>v+b.total,0),ok=budgets.some(b=>b.ok),P=[total],A=[total],remaining=total,n=0
+let daily=axis.map(()=>({p:0,a:0,reports:0,missing:0}))
+function cells(t,a,has,reported){return '<td>'+(has?t:'–')+'</td><td>'+(reported?a:'–')+'</td><td>'+(has?t-a:'–')+'</td><td>'+(has&&reported&&t?Math.round(1000*a/t)/10+'%':'–')+'</td>'}
+data.forEach((o,i)=>{
+let {total:t,ok:has,delta}=budgets[i],a=0,reported=false,gap=false
+if(delta)issues.push(names[i]+' '+name+' '+(delta>0?'未配分':'超過')+Math.abs(delta)+'件')
+for(let d=0;d<o.days;d++){
+let slot=daily[axis.indexOf(work[i][j][d])],v=o.r[d][k+1]
+slot.p+=o.r[d][k]??0
+if(v==null)gap=true
+if(gap){slot.missing++;if(v!=null&&!issues.includes(names[i]+name))issues.push(names[i]+name);continue}
+reported=true;a+=v;slot.a+=v;slot.reports++}
+if(!has&&reported)issues.push(names[i]+name+'（予定なし）')
+sums[i].push(cells(t,a,has,reported))})
+daily.forEach((day,m)=>{P.push(P.at(-1)-day.p);remaining-=day.a;A.push(day.reports?remaining:null);if(day.reports)n=m+1})
+let partial=daily.filter(d=>d.reports&&d.missing).length
+if(partial)issues.push(name+'で一部のスプリントだけが報告済みの日が'+partial+'日あります')
+sums[4].push(cells(total,total-remaining,ok,n>0))
+let compared=n>0&&budgets.every((b,i)=>axis.indexOf(work[i][j][0])>=n||b.hasPlan||(!b.total&&!data[i].r.slice(0,data[i].days).some(r=>r[k+1]!=null)))
+return {name,c,ok,P,A,n,total,remaining,compared,diff:P[n]-remaining}})
+$('cards').innerHTML=series.map(({name,c,ok,total,n,remaining,compared,diff})=>'<article style="--c:'+c+'"><div class=row><h2>'+name+'</h2><small>完了 '+(n?total-remaining:'–')+' 件 ／ 全 '+(ok?total:'–')+' 件</small></div><div class=row>残り <strong>'+(ok?remaining:'–')+'</strong> 件<b>進捗率 '+(total&&n?Math.round(1000*(total-remaining)/total)/10+'%':'–')+'</b></div><div class="row variance"><small>'+(n?dates[n-1]+' までの累計':'実績未入力')+'</small><b class="'+(compared&&diff<0?'warn':'')+'">'+(!compared?'比較待ち':diff===0?'予定どおり（差0件）':Math.abs(diff)+'件'+(diff<0?'遅れ':'先行'))+'</b></div></article>').join('')
+$('overview').innerHTML='<h2>スプリント別の進捗（件）</h2><table><thead><tr><th rowspan="2">スプリント</th><th colspan="4" style="background:#def4ef">テスト設計</th><th colspan="4" style="background:#e9edff">テスト実施</th></tr><tr>'+('<th>予定総数</th><th>完了</th><th>残り</th><th>進捗率</th>').repeat(2)+'</tr></thead><tbody>'+sums.map((row,i)=>'<tr><td>'+(i===4?'全体':'<button data-i="'+i+'">'+names[i]+'</button>')+'</td>'+row.join('')+'</tr>').join('')+'</tbody></table>'
+$('explain').textContent='遅れは、各工程の最終報告日までの累計予定件数から、報告済みの完了件数を引いた値です。横軸は作業日順です。黄色の帯は複数スプリントの稼働日で、同日の予定と報告済みの実績をそれぞれ合算します。実績は各スプリントの最初の空欄の手前まで集計します。'+(issues.length?' 要確認　'+issues.join('、'):'')
+render(series)}
+$('overview').onclick=e=>{if(e.target.dataset.i!=null){idx=+e.target.dataset.i;show()}}
+function render(series){
+$('caption').textContent=(idx<0?'全体（sprint01〜04）':names[idx])+'　残件数の推移（件）'
+if(!$('legend').innerHTML)$('legend').innerHTML=series.map(({c,name})=>['予定残','実績残'].map((label,k)=>'<label style="--ink:'+c+'"><input type=checkbox checked><span class="'+(k?'actual':'plan')+'"></span>'+name.slice(3)+' '+label+'</label>').join('')).join('')
+const visible=Array.from($('legend').querySelectorAll('input'),x=>x.checked)
+const width=Math.max(340,$('plot').clientWidth||960),height=width<550?232:294
+const max=Math.max(1,...series.map(t=>t.total)),low=Math.min(0,...series.filter(t=>t.ok).map(t=>Math.min(t.A[t.n],t.P.at(-1)))),unit=10**Math.floor(Math.log10((max-low)/5)),step=Math.max(1,Math.ceil((max-low)/5/unit)*unit),top=Math.ceil(max/step)*step,bottom=Math.floor(low/step)*step
+const left=Math.max(idx<0?78:40,Math.max(String(top).length,String(bottom).length)*9+12),X=i=>left+(width-left-25)*i/s.days,Y=v=>16+(height-55)*(top-v)/(top-bottom)
+let g='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="テスト設計とテスト実施の予定残・実績残">'
+for(let v=bottom;v<=top;v+=step)g+='<path stroke="'+(v?'#e0e7ef':'#a7b7c8')+'" d="M'+left+' '+Y(v)+'H'+(width-25)+'"/><text x="'+(left-10)+'" y="'+(Y(v)+5)+'" text-anchor="end">'+v+'</text>'
+if(idx<0){
+g=g.replace('viewBox="0 0 '+width+' '+height,'viewBox="0 -96 '+width+' '+(height+96))
+let colors=['#247f82','#5364bf','#30719a','#745795']
+axis.forEach((x,m)=>{
+let active=positions.filter(p=>p.includes(m))
+if(active.length>1)g+='<rect x="'+X(m)+'" y="-94" width="'+(X(m+1)-X(m))+'" height="'+(height+55)+'" fill="#f7bd48" opacity=".22"><title>'+x+'　重複稼働</title></rect>'})
+positions.forEach((p,i)=>{
+let y=-91+i*22
+g+='<text x="'+(left-8)+'" y="'+(y+13)+'" text-anchor="end" style="font-size:12px">'+names[i]+'</text>'
+let a=p[0]
+p.forEach((m,d)=>{if(p[d+1]===m+1)return
+g+='<rect x="'+X(a)+'" y="'+y+'" rx="3" width="'+(X(m+1)-X(a))+'" height="15" fill="'+colors[i]+'"><title>'+names[i]+'　'+axis[a]+' ～ '+axis[m]+'</title></rect>'
+a=p[d+1]})})
+}
+let skip=Math.ceil(55*s.days/(width-left-25))
+for(let i=0;i<=s.days;i++)if(i===s.days||i===0||i%skip===0&&s.days-i>=skip)g+='<text x="'+X(i)+'" y="'+(height-10)+'" text-anchor="middle">'+(i?s.start?dates[i-1].split(' ')[0]:i:'開始')+'</text>'
+const samePlan=series.every(t=>t.ok)&&series[0].P.every((v,i)=>v===series[1].P[i])&&visible[0]&&visible[2]
+$('same').textContent=samePlan?'設計と実施の予定残は全日同じです。実線は重ねて表示しています。':''
+let count=0
+for(let k of [0,1])series.forEach(({c,name,ok,P,A,n},j)=>{
+if(!ok||!visible[2*j+k]||k&&!n)return
+count++
+let points=k?A:P
+if(k){
+let prev=null
+points.forEach((v,i)=>{if(v==null){prev=null;return}
+if(prev!=null)g+='<line x1="'+X(i-1)+'" y1="'+Y(prev)+'" x2="'+X(i)+'" y2="'+Y(v)+'" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7"/>'
+prev=v
+g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===n?5:s.days>65?1.8:3.2)+'" fill="'+c+'" stroke="white"><title>'+name+' '+(i?dates[i-1]:'開始')+' 残り '+v+' 件</title></circle>'})
+return}
+g+='<polyline stroke="'+c+'" fill="none" stroke-linejoin="round" '+(k?'stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7"':'stroke-width="'+(samePlan&&!j?5:2.3)+'" opacity=".87"')+' points="'+points.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'
+if(k)points.forEach((v,i)=>{let x=X(i),y=Y(v),r=i===n?5:s.days>40?2:3.6
+g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white"><title>'+name+'　'+(i?dates[i-1]:'開始')+'　残り '+v+' 件</title></circle>'})
+})
+$('plot').innerHTML=count?g+'</svg>':'<p style="text-align:center;padding:48px 0">'+(series.some(t=>t.ok)?'表示できる線がありません。凡例と入力内容をご確認ください。':'日別の予定を入力するとグラフが表示されます。')+'</p>'
+}
+$('legend').onchange=draw
+window.addEventListener('resize',draw)
+function cellId(i,d,j){return 'e'+i+'_'+d+'_'+j}
+const colMap=[0,2,1,3]
+function endDate(o,j){return (j?o.runStart:o.start)?dateKeys(o,j).at(-1).replaceAll('-','/'):'未設定'}
+$('schedule').onchange=e=>{
+let t=e.target,{i,field}=t.dataset,o=data[i]
+if(!o||!['start','runStart','days','week'].includes(field))return
+if(!t.checkValidity()){t.reportValidity();t.value=o[field];return}
+if(field==='days'&&o.days===+t.value)return
+o[field]=field==='week'?t.checked:field==='days'?+t.value:t.value
+if(field==='days')[0,1].forEach(j=>spread(o,j))
+for(let j of [0,1])$('end'+i+j).textContent=endDate(o,j)
+buildEntries(true);store()}
+function buildEntries(keepSchedule=false){
+$('jp').checked=jp
+$('offList').innerHTML=closed.map(([a,b],i)=>'<button data-remove="'+i+'" title="この休業日を削除">'+a+(b===a?'':' ～ '+b)+'　×</button>').join('')
+rebuild();let active=lanes
+if(!keepSchedule)$('schedule').innerHTML=data.map((o,i)=>'<tr><td>'+names[i]+'</td><td><input data-i="'+i+'" data-field="start" aria-label="'+names[i]+' 設計開始予定日" type=date min="0001-01-01" max="9998-12-31" value="'+o.start+'"></td><td><input data-i="'+i+'" data-field="runStart" aria-label="'+names[i]+' 実施開始予定日" type=date min="0001-01-01" max="9998-12-31" value="'+o.runStart+'"></td><td><input data-i="'+i+'" data-field="days" aria-label="'+names[i]+' 日数" type=number required min=1 max=90 step=1 value="'+o.days+'"></td><td><input type=checkbox data-i="'+i+'" data-field="week" aria-label="'+names[i]+' 土日を除く" '+(o.week?'checked':'')+'></td><td id="end'+i+'0">'+endDate(o,0)+'</td><td id="end'+i+'1">'+endDate(o,1)+'</td></tr>').join('')
+$('targets').innerHTML=data.map((o,i)=>'<tr><td>'+names[i]+'</td>'+[0,1].map(j=>'<td><input type=number min=0 max=999999 step=1 id="t'+i+j+'" data-i="'+i+'" data-k="'+j+'" aria-label="'+names[i]+(j?' 実施総件数':' 設計総件数')+'" value="'+(o.targets?.[j]??'')+'"><small id="hint'+i+j+'"></small></td>').join('')+'</tr>').join('')
+$('jump').innerHTML=names.map((x,i)=>'<button data-jump="'+i+'">'+x+'</button>').join('')
+const grouped=new Map()
+active.forEach((days,i)=>days.forEach((day,d)=>{
+if(!grouped.has(day))grouped.set(day,[])
+grouped.get(day).push({i,d})}))
+let keys=[...grouped.keys()].sort(),periods=[],shared=0
+$('entries').innerHTML=keys.map((key,n)=>{
+const members=grouped.get(key),multi=members.length>1
+const date=key.startsWith('~')?'未設定 '+names[members[0].i]+' '+dateLabel(key):key.slice(0,4)+'/'+dateLabel(key)
+const pair=members.map(({i})=>names[i]).join('・')
+if(multi){
+shared++
+let prev=periods.at(-1)
+if(prev&&prev.pair===pair&&prev.last===n-1){prev.last=n;prev.count++}
+else periods.push({pair,first:n,last:n,count:1,id:firstInput(members[0].i,members[0].d)})
+}
+function stack(fn){return '<td>'+members.map(({i,d})=>'<div class="slot" data-owner="'+i+'">'+fn(i,d)+'</div>').join('')+'</td>'}
+let badges=stack((i,d)=>'<label for="'+firstInput(i,d)+'" style="--tone:'+['#247f82','#5364bf','#30719a','#745795'][i]+'">'+names[i]+'</label>')
+let fields=[0,1,2,3].map(j=>stack((i,m)=>{let d=dayIndex(i,m,j);return d<0?'<small title="期間外">―</small>':'<input type=number min=0 max=999999 step=1 placeholder="–" id="'+cellId(i,d,j)+'" aria-label="'+names[i]+' '+date+[' 設計予定',' 実施予定',' 設計実績',' 実施実績'][j]+'" data-s="'+i+'" data-d="'+d+'" data-j="'+j+'" value="'+(data[i].r[d][colMap[j]]??'')+'">'})).join('')
+let remains=[0,1].map(j=>stack((i,m)=>{let d=dayIndex(i,m,j);return d<0?'<small title="期間外">―</small>':'<span id="r'+cellId(i,d,j)+'"></span>'})).join('')
+return '<tr data-date="'+key+'" class="'+(multi?'shared ':'')+(members.some(m=>m.d===0)?'begin':'')+'">'+badges+'<td class="'+(multi?'over':'')+'">'+date+(multi?'<small>'+members.length+'スプリント重複</small>':'')+'</td>'+fields+remains+'</tr>'
+}).join('')
+$('sharedDays').innerHTML=shared?'<strong style="font-size:14px">重複 '+shared+' 日</strong>'+periods.map(p=>'<button data-go="'+p.id+'">'+p.pair+'　'+keys[p.first].replaceAll('-','/')+(p.count>1?' 〜 '+keys[p.last].replaceAll('-','/')+'（'+p.count+'日）':'')+'</button>').join(''):'<small>重複する作業日はありません。</small>'
+refreshEntries();$('sheet').scrollTop=0}
+function refreshEntries(){
+let messages=[]
+data.forEach((o,i)=>[0,1].forEach(j=>{
+let {total,ok,planned,delta}=budget(o,j),gap=-1,after=false,remain=total,k=j*2+1
+let hint=$('hint'+i+j)
+$('t'+i+j).placeholder='自動 '+planned
+
+hint.textContent='予定 '+planned+' 件'+(delta?' / '+(delta>0?'未配分 ':'超過 ')+Math.abs(delta):'')
+hint.className=delta?'issue':''
+for(let d=0;d<o.days;d++){
+let v=o.r[d][k],id=cellId(i,d,j)
+if(v==null&&gap<0)gap=d
+if(gap<0)remain-=v
+else if(v!=null)after=true
+$('r'+id).textContent=ok&&gap<0?remain:'–'
+$(cellId(i,d,j+2)).className=''
+}
+let label=names[i]+(j?' 実施':' 設計')
+if(after){$(cellId(i,gap,j+2)).className='gap';messages.push(label+'の'+(gap+1)+'日目が未入力のため、それ以降は集計されません。')}
+if(ok&&remain<0)messages.push(label+'の実績が総件数を超えています。')
+}))
+$('bulkmsg').textContent=messages.join('　')}
+$('sharedDays').onclick=e=>{let id=e.target.dataset.go;if(id){let t=$(id);$('sheet').scrollLeft=0;t.scrollIntoView({block:'center',inline:'nearest'});t.focus({preventScroll:true})}}
+$('entries').onfocusin=e=>{let t=e.target;if(t.tagName!=='INPUT')return;t.closest('tr').querySelectorAll('.slot').forEach(x=>x.classList.toggle('lit',x.dataset.owner===t.dataset.s))}
+$('entries').onfocusout=e=>{e.target.closest('tr')?.querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'))}
+$('jump').onclick=e=>{let i=e.target.dataset.jump;if(i==null)return
+let el=$(firstInput(i,0));$('sheet').scrollTop+=el.getBoundingClientRect().top-$('sheet').getBoundingClientRect().top-48;el.focus({preventScroll:true})}
+$('entries').oninput=e=>{
+let el=e.target,{s,d,j}=el.dataset
+if(!el.validity.valid){el.reportValidity();return}
+data[s].r[d][colMap[j]]=el.value===''?null:+el.value
+refreshEntries();store()}
+$('entries').onchange=e=>{let el=e.target,{s,d,j}=el.dataset;if(!el.validity.valid)el.value=data[s].r[d][colMap[j]]??''}
+$('entries').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault()
+let {s,d,j}=e.target.dataset;let next=$(cellId(s,+d+1,j))||$(cellId(+s+1,0,j))
+if(next){next.focus();next.select()}}
+$('entries').onpaste=e=>{
+let el=e.target;if(el.tagName!=='INPUT')return
+let raw=e.clipboardData.getData('text/plain').replace(/\r/g,'').replace(/\n$/,'')
+if(!/[\t\n]/.test(raw))return
+e.preventDefault()
+let i=+el.dataset.s,d=+el.dataset.d,j=+el.dataset.j,rows=raw.split('\n').map(row=>row.split('\t').map(v=>v.trim()))
+let topDay=lanes[i].indexOf(work[i][j%2][d])
+if(topDay+rows.length>lanes[i].length||rows.some(r=>r.length>4-j||r.length!==rows[0].length||r.some(v=>!/^\d{0,6}$/.test(v)))){alert('同じスプリント内に収まる範囲で、0～999999 の整数を貼り付けてください。設計予定・実施予定・設計実績・実施実績の順です。');return}
+let changes=[]
+for(let [m,row] of rows.entries())for(let [k,v] of row.entries()){
+if(v==='')continue
+let r=dayIndex(i,topDay+m,j+k)
+if(r<0){alert('期間外のセルに値があります。期間外は空欄にしてください。');return}
+changes.push([r,j+k,+v])}
+if(!changes.length)return
+if(changes.some(([r,c,v])=>data[i].r[r][colMap[c]]!=null&&data[i].r[r][colMap[c]]!==v)&&!confirm(names[i]+' の入力済みの件数を上書きしますか？ 貼り付け元の空欄はスキップします。'))return
+changes.forEach(([r,c,v])=>{data[i].r[r][colMap[c]]=v;$(cellId(i,r,c)).value=v});refreshEntries();store()}
+$('targets').oninput=e=>{
+let t=e.target,{i,k}=t.dataset
+if(!t.validity.valid){t.reportValidity();return}
+data[i].targets??=[null,null];data[i].targets[k]=t.value===''?null:+t.value;spread(data[i],+k);data[i].r.slice(0,data[i].days).forEach((r,d)=>$(cellId(i,d,k)).value=r[k*2]??'');refreshEntries();store()}
+$('targets').onchange=e=>{let t=e.target,{i,k}=t.dataset;if(!t.validity.valid)t.value=data[i].targets?.[k]??''}
+$('targets').onpaste=e=>{
+let t=e.target;if(t.tagName!=='INPUT')return
+let raw=e.clipboardData.getData('text/plain').replace(/\r/g,'').replace(/\n$/,'')
+if(!/[\t\n]/.test(raw))return
+e.preventDefault()
+let i=+t.dataset.i,j=+t.dataset.k,rows=raw.split('\n').map(row=>row.split('\t').map(v=>v.trim()))
+if(i+rows.length>4||rows.some(r=>r.length>2-j||r.length!==rows[0].length||r.some(v=>!/^\d{0,6}$/.test(v)))){alert('総件数は表の範囲内で、0～999999 の整数を貼り付けてください。');return}
+if(!confirm('総件数を貼り付けますか？ 空欄はスキップします。総件数を指定した工程は日別予定を均等に再配分します。実績は保持します。'))return
+rows.forEach((r,m)=>r.forEach((v,k)=>{if(v==='')return;let o=data[i+m];o.targets??=[null,null];o.targets[j+k]=+v;spread(o,j+k)}))
+buildEntries();store()}
+$('clearOpen').onclick=()=>{$('clearPanel').hidden=!$('clearPanel').hidden}
+$('closeClear').onclick=()=>{$('clearPanel').hidden=true}
+$('clearBulk').onclick=()=>{
+let scope=$('scope').value,what=$('what').value,desc=$('what').selectedOptions[0].textContent
+if(!confirm((scope==='all'?'全スプリント':names[+scope])+' の「'+desc+'」を初期化しますか？ 非表示の日も対象です。元には戻せません。'+(what==='targets'?' 総件数は日別予定の合計に戻ります。':'')))return
+data.forEach((o,i)=>{
+if(scope!=='all'&&+scope!==i)return
+if(what==='full'){data[i]=blank();return}
+if(what==='targets'||what==='counts')delete o.targets
+if(what!=='targets')for(let row of o.r)for(let j of (what==='actual'?[1,3]:what==='plan'?[0,2]:[0,1,2,3]))row[j]=null
+})
+$('clearPanel').hidden=true;buildEntries();store()}
+$('tabs').onclick=e=>{if(e.target.dataset.i!=null){idx=+e.target.dataset.i;show()}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));a.download='sprint01-04.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async e=>{try{let a=parseConfig(JSON.parse(await e.target.files[0].text()));if(confirm('4スプリントのデータを読み込んだ内容で置き換えますか？')){({data,jp,closed}=a);idx=-1;show();store()}}catch{alert('保存したJSONファイルを選択してください。')}e.target.value=''}
+show()
+</script></html>
