@@ -3,29 +3,32 @@
 *{box-sizing:border-box}body{background:#f3f6fa;color:#193250;font:14px/1.6 system-ui;margin:0;font-variant-numeric:tabular-nums}main{max-width:1140px;margin:auto;padding:30px 3%}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}h1,h2{margin:0 auto 0 0;font-size:26px}h2{font-size:17px}button,input{font:inherit;color:inherit;border-radius:7px;background:white;border:1px solid #ccd7e4;padding:6px 10px}button{cursor:pointer;font-weight:600}button:hover{border-color:#278584}nav{margin:20px 0;gap:5px}nav button{background:none;border:0;padding:8px 14px}.on{background:#193250;color:white}article,section,.bar{background:white;border:1px solid #dde5ee;border-radius:14px;padding:17px}.bar{padding:12px 16px;gap:16px}label{white-space:nowrap}input[type=number]{width:76px;text-align:right}#cards{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}article{border-top:3px solid var(--c)}strong{font-size:31px}small,p,footer{color:#566c82;font-size:12px}b{margin-left:auto;color:var(--c);background:#eef6f7;border-radius:7px;padding:3px 9px}.warn{color:#ae481a;background:#fff3e3}svg{width:100%;display:block}text{font:12px system-ui;fill:#506680}.key{text-align:center;font-size:12px}i{display:inline-block;width:25px;border-top:2px dashed #879ab1;vertical-align:middle;margin:0 5px 0 12px}i+i{border-top:3px solid var(--c)}table{border-collapse:collapse;width:100%;text-align:center;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid #e3ebf2}th{background:#f2f6fa;font-size:13px}td input{background:#f5f9ff;color:#155699}td:nth-child(2),td:nth-child(6){border-left:1px solid #e3ebf2}tr:hover{background:#f5f9fc}footer{margin:12px 0}#note{padding:6px}#err{color:#ae481a}
 @media(max-width:750px){#cards{grid-template-columns:1fr}main{padding:14px 9px}h1{width:100%;font-size:22px}nav button{padding:7px;font-size:13px}article,section{padding:11px}td:first-child{position:sticky;left:0;background:white}}
 #graph{margin:15px 0}#cards{margin:0 0 14px}article{background:#f7f9fc;border-radius:9px;padding:10px 14px}article h2{color:var(--c)}.legend{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin:8px auto}.legend label{display:flex;align-items:center;cursor:pointer;font-size:13px}.legend input{accent-color:var(--ink)}.legend span{border-top:3px solid var(--ink);width:26px;margin:0 6px}.legend .actual{border-top-style:dotted}.legend label:has(input:not(:checked)){opacity:.55}#plot{overflow:auto}#plot svg{min-width:540px}#plot text{font-size:14px}@media(max-width:750px){.legend{display:grid;grid-template-columns:auto auto}#plot svg{min-width:0}#cards{gap:6px}strong{font-size:22px}}
-[hidden]{display:none!important}#overview button{color:#245387;padding:4px 9px}#overview td{padding:10px 6px}#overview th{padding:8px}#overview tr:last-child td{font-weight:bold;background:#eef4f9}#overview{overflow:auto}#explain{margin:8px 0 0}#note{font-size:13px;background:transparent;color:#566c82}nav button{padding:8px 10px}.variance{border-top:1px solid #dce6ed;margin-top:6px;padding-top:7px}.variance b{font-size:16px}#explain{color:#455d76}#err{white-space:pre-line}#bulk{margin-top:10px}#sheet{overflow:auto;max-height:65vh;scroll-padding-top:46px;border:1px solid #dce4ed;border-radius:10px}#sheet table{margin:0;border-collapse:separate;border-spacing:0}#sheet th{position:sticky;top:0;z-index:3;padding:10px 5px}#sheet td{padding:4px}#sheet .begin td{border-top:2px solid #9fb4cb}#sheet input{width:94px;padding:5px 8px;border:1px solid #9bb8d3;background:#f5faff}#sheet input:focus{outline:2px solid #1575ae;background:white}#sheet tr:focus-within td{background:#f0f8fc}#sheet th:nth-child(4){background:#dcf5ee;color:#007665}#sheet th:nth-child(6){background:#e7ebff;color:#414fb1}#sheet input.gap{background:#fff2db;border-color:#ba7127}#jump button{font-size:13px}#bulkmsg{color:#a74d13;white-space:normal}#sheet td:nth-child(n+5){color:#526a81}#sheet td:first-child{font-weight:600}#sheet td:nth-child(2){border:none;border-bottom:1px solid #e3ebf2}#sheet td{scroll-margin-top:44px}@media(max-width:650px){#sheet input[type=number]{width:67px;font-size:16px;padding:4px}#sheet td,#sheet th{font-size:12px;padding:4px}#jump{gap:3px}#jump button{padding:6px}#bulk{padding:8px}}
-#bulk select{font:inherit;padding:7px;border:1px solid #bfcedc;color:#193250;background:white;border-radius:6px}#clearBulk{color:#a63923;border-color:#e0b7ae}#targets td{padding:5px}#targets input[type=number]{width:112px}#targets small{margin:0 8px;display:inline-block;min-width:110px;text-align:left}#targets button{font-size:12px;padding:5px}#targets button:disabled{opacity:.45;cursor:default}#targets .issue{color:#ae481a;font-weight:600}#sheet input[data-j="0"],#sheet input[data-j="1"]{background:#fffaec;border-color:#d6c398}#sheet th:nth-child(3),#sheet th:nth-child(5){background:#fff0cc;color:#755113}#bulk .controls{border-top:1px solid #dde6ee;padding:14px 0;margin-top:12px}#bulkmsg:empty{display:none}#targets input::placeholder{color:#53697a}#targets td:first-child{font-weight:600}#bulk .rowscroll{overflow:auto}#bulk summary{cursor:pointer;font-weight:600}#bulk details{margin:12px 0}#bulk input:invalid{outline:2px solid #c45d3d}#schedule input{padding:4px 7px}#schedule button{font-size:12px;padding:5px 8px}#schedule td:first-child{font-weight:600}#schedule input[type=checkbox]{width:17px;height:17px;accent-color:#08786d}#period{font-size:14px;color:#365069}#detail summary{cursor:pointer;font-weight:600;font-size:16px}#detail table{margin-top:12px}#rows td:nth-child(4),#rows td:nth-child(8){font-weight:650;color:#184d70}#rows tr:nth-child(even){background:#f5f8fb}#settings{padding:10px 16px}#note:empty{display:none}#offpanel{background:#f3f7fa;border-radius:10px;padding:14px;margin:14px 0}#offpanel input{accent-color:#057e76}#offList button{margin:8px 6px 0 0;font-size:12px}#overlap{margin:8px auto;color:#814719;font-size:13px}#overlap summary{cursor:pointer}#overlap table{color:#193250}#targets small{min-width:0}#sheet td.over{background:#ffefd0;color:#80470b}#graph{overflow:auto}#sharedDays{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;color:#754a14}#sharedDays button{font-size:13px;color:#714111;background:#fff4da;border-color:#efcf90}#sheet .slot{height:43px;display:flex;justify-content:center;align-items:center;gap:4px}#sheet .slot+.slot{border-top:1px solid #e3e9ee}#sheet #entries td{padding:0 5px}#entries .slot label{font-size:13px;min-width:78px;border-left:4px solid var(--tone);background:#f1f5fa;border-radius:4px;padding:3px 6px}#sheet .over small{display:block;font-size:11px;color:#80511b}#sheet .slot.lit{background:#daecf9}#sheet .slot:focus-within{background:#daecf9}#sheet .over{font-weight:650}#sheet td:first-child,#sheet th:first-child{position:sticky;left:0;z-index:2;background:#fff}#sheet th:first-child{background:#f2f6fa;z-index:5}#sheet input{scroll-margin:50px 10px 6px 100px}#sheet tr.shared td:first-child{background:#fffbef}#sheet tr.shared td.over{background:#ffedc7}#sheet tr.shared td{border-bottom-color:#ebcd96}</style>
-<main><header><h1>テストのバーンダウン</h1><button id=save>データを保存</button><button id=load>読み込み</button><input hidden type=file id=file accept=".json"></header>
+[hidden]{display:none!important}#overview button{color:#245387;padding:4px 9px}#overview td{padding:10px 6px}#overview th{padding:8px}#overview tr:last-child td{font-weight:bold;background:#eef4f9}#overview{overflow:auto}#explain{margin:8px 0 0}#note{font-size:13px;background:transparent;color:#566c82}nav button{padding:8px 10px}.variance{border-top:1px solid #dce6ed;margin-top:6px;padding-top:7px}.variance b{font-size:16px}#explain{color:#455d76}#err{white-space:pre-line}#bulk{margin-top:10px}#sheet{overflow:auto;max-height:65vh;scroll-padding-top:46px;border:1px solid #dce4ed;border-radius:10px}#sheet table{margin:0;border-collapse:separate;border-spacing:0}#sheet th{position:sticky;top:0;z-index:3;padding:10px 5px}#sheet td{padding:4px}#sheet .begin td{border-top:2px solid #9fb4cb}#sheet input{width:94px;padding:5px 8px;border:1px solid #9bb8d3;background:#f5faff}#sheet input:focus{outline:2px solid #1575ae;background:white}#sheet tr:focus-within td{background:#f0f8fc}#sheet th:nth-child(4){background:#dcf5ee;color:#007665}#sheet th:nth-child(7){background:#e7ebff;color:#414fb1}#sheet input.gap{background:#fff2db;border-color:#ba7127}#jump button{font-size:13px}#bulkmsg{color:#a74d13;white-space:normal}#sheet td:nth-child(n+5){color:#526a81}#sheet td:first-child{font-weight:600}#sheet td:nth-child(2){border:none;border-bottom:1px solid #e3ebf2}#sheet td{scroll-margin-top:44px}@media(max-width:650px){#sheet input[type=number]{width:67px;font-size:16px;padding:4px}#sheet td,#sheet th{font-size:12px;padding:4px}#jump{gap:3px}#jump button{padding:6px}#bulk{padding:8px}}
+#bulk select{font:inherit;padding:7px;border:1px solid #bfcedc;color:#193250;background:white;border-radius:6px}#clearBulk{color:#a63923;border-color:#e0b7ae}#targets td{padding:5px}#targets input[type=number]{width:112px}#targets small{margin:0 8px;display:inline-block;min-width:110px;text-align:left}#targets button{font-size:12px;padding:5px}#targets button:disabled{opacity:.45;cursor:default}#targets .issue{color:#ae481a;font-weight:600}#sheet input[data-j="0"],#sheet input[data-j="1"]{background:#fffaec;border-color:#d6c398}#sheet th:nth-child(3),#sheet th:nth-child(6){background:#fff0cc;color:#755113}#bulk .controls{border-top:1px solid #dde6ee;padding:14px 0;margin-top:12px}#bulkmsg:empty{display:none}#targets input::placeholder{color:#53697a}#targets td:first-child{font-weight:600}#bulk .rowscroll{overflow:auto}#bulk summary{cursor:pointer;font-weight:600}#bulk details{margin:12px 0}#bulk input:invalid{outline:2px solid #c45d3d}#schedule input{padding:4px 7px}#schedule button{font-size:12px;padding:5px 8px}#schedule td:first-child{font-weight:600}#schedule input[type=checkbox]{width:17px;height:17px;accent-color:#08786d}#period{font-size:14px;color:#365069}#detail summary{cursor:pointer;font-weight:600;font-size:16px}#detail table{margin-top:12px}#rows td:nth-child(4),#rows td:nth-child(8){font-weight:650;color:#184d70}#rows tr:nth-child(even){background:#f5f8fb}#settings{padding:10px 16px}#note:empty{display:none}#offpanel{background:#f3f7fa;border-radius:10px;padding:14px;margin:14px 0}#offpanel input{accent-color:#057e76}#offList button{margin:8px 6px 0 0;font-size:12px}#overlap{margin:8px auto;color:#814719;font-size:13px}#overlap summary{cursor:pointer}#overlap table{color:#193250}#targets small{min-width:0}#sheet td.over{background:#ffefd0;color:#80470b}#graph{overflow:auto}#sharedDays{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;color:#754a14}#sharedDays button{font-size:13px;color:#714111;background:#fff4da;border-color:#efcf90}#sheet .slot{height:43px;display:flex;justify-content:center;align-items:center;gap:4px}#sheet .slot+.slot{border-top:1px solid #e3e9ee}#sheet #entries td{padding:0 5px}#entries .slot label{font-size:13px;min-width:78px;border-left:4px solid var(--tone);background:#f1f5fa;border-radius:4px;padding:3px 6px}#sheet .over small{display:block;font-size:11px;color:#80511b}#sheet .slot.lit{background:#daecf9}#sheet .slot:focus-within{background:#daecf9}#sheet .over{font-weight:650}#sheet td:first-child,#sheet th:first-child{position:sticky;left:0;z-index:2;background:#fff}#sheet th:first-child{background:#f2f6fa;z-index:5}#sheet input{scroll-margin:50px 10px 6px 100px}#sheet tr.shared td:first-child{background:#fffbef}#sheet tr.shared td.over{background:#ffedc7}#sheet tr.shared td{border-bottom-color:#ebcd96}#sheet thead tr:first-child th{height:42px;padding:4px 6px}#sheet #inputTotals th{position:sticky;top:42px;z-index:4;background:#203952;color:#fff;border-bottom:2px solid #96abba;height:43px;padding:4px 6px;font-size:14px}#sheet #inputTotals th:first-child{left:0;z-index:5}#sheet #inputTotals select{font-size:12px;padding:4px;color:#173651;max-width:137px}#sheet #inputTotals th:nth-child(4),#sheet #inputTotals th:nth-child(7){color:#bcd3e4}#sheet #entries td:nth-child(5),#sheet #entries td:nth-child(8){font-weight:600;background:#f3f7fa;color:#284860}#sheet tr:not(#inputTotals)>:nth-child(6),#sheet #inputTotals th:nth-child(5){border-left:2px solid #cad7e4}#sheet{scroll-padding-top:88px}#sheet input{scroll-margin-top:5px}#sheet #entries .slot.lit{background:#d6ebff}#plot{position:relative}#plot svg{display:block;min-width:0}#plot .eventPin{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;width:34px;height:34px;display:grid;place-items:center;z-index:1}#plot .eventPin span{background:#994416;color:#fff;border-radius:50%;min-width:24px;line-height:24px;font-size:13px;box-shadow:0 0 0 2px white}#plot .eventPin:hover span,#plot .eventPin:focus span{background:#642b10;box-shadow:0 0 0 3px #ffcea8}#eventBar{border-top:1px solid #dae2ea;margin:12px 0;padding:12px 0 2px}#eventBar small{flex:1;min-width:170px}.eventActions button{font-size:13px}button.primary{background:#193851;color:white;border-color:#193851}.eventActions{gap:7px}#eventPanel{width:min(540px,94vw);max-height:85vh;overflow:auto;color:#193250;border:1px solid #d4e0eb;border-radius:16px;padding:0;box-shadow:0 15px 65px #142f4d33}#eventPanel::backdrop{background:#0e233969}#eventPanel .dialogTop{position:sticky;top:0;padding:13px 18px;background:#f4f8fb;border-bottom:1px solid #deebf0;z-index:1}#eventContent{padding:0 20px 18px}#eventPanel .record{padding:16px 0;border-bottom:1px solid #e2ebf3;overflow-wrap:anywhere}#eventPanel .record:last-child{border:0}#eventPanel h3{font-size:17px;margin:7px 0}#eventPanel p{font-size:14px;white-space:pre-wrap;line-height:1.7;margin:6px 0 12px;color:#394f63}#eventPanel .tag{padding:3px 8px;background:#e6f1f5;color:#1a5362;border-radius:6px;font-size:12px}#eventPanel time{color:#903d13;font-weight:600}#eventPanel .danger{color:#a63219}#eventPanel button{font-size:13px}#eventPanel form label{display:block;margin:13px 0;font-weight:600}#eventPanel :is(input,select,textarea){display:block;width:100%;max-width:100%;font:inherit;font-weight:400;box-sizing:border-box;border:1px solid #c6d3de;padding:9px;border-radius:7px;color:inherit;background:white;margin-top:4px}#eventPanel textarea{resize:vertical;min-height:100px}#eventPanel .row{gap:6px}#eventPanel .push{margin-left:auto}#eventBar button,#eventTools button{min-height:34px}#eventTools{margin:12px 0}#eventTools small{margin-right:auto}#sprintFilter{padding:10px 12px;background:#edf3f8;border-radius:10px;gap:8px;margin:10px 0}#sprintFilter strong{font-size:14px;margin-right:5px}#sprintFilter label{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;cursor:pointer;background:white;border-radius:7px;border:1px solid #ccd8e4}#sprintFilter label:has(input:checked){background:#183c55;color:white;border-color:#183c55}#sprintFilter input{margin:0;accent-color:#087e77;width:16px;height:16px}#sprintFilter button{font-size:13px}#pickAll{margin-left:auto}#selectedLabel{font-size:13px}@media(max-width:760px){#sprintFilter strong{width:100%}#pickAll{margin-left:0}}#lineTip,#lineDot{position:fixed;pointer-events:none;z-index:9999}#lineTip{background:#142c43;color:#fff;box-shadow:0 5px 20px #0a203530;border-radius:10px;padding:10px 13px;max-width:calc(100vw - 18px);font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums}#lineTip .tipDate{font-weight:700;margin-bottom:5px}#lineTip .tipRow{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:12px;padding:5px 0;border-top:1px solid #ffffff30}#lineTip .tipName{border-left:4px solid var(--swatch);padding-left:7px}#lineTip .tipRow span+span{text-align:right}#lineTip .tipLabel{display:block;color:#c8d8e8;font-size:11px}#lineDot{border-radius:50%;width:11px;height:11px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 2px var(--dot);background:var(--dot)}@media(max-width:420px){#lineTip .tipRow{gap:7px}#lineTip{font-size:12px}}#lineTip .tipGap{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff0e;border-radius:5px;padding:5px 8px;margin:0 0 6px;color:#e0edf7;font-size:12px}#lineTip .tipGap strong{font-size:13px;line-height:1.45;color:#f3f7fa}#lineTip .tipGap .behind{color:#ffbd91}#lineTip .tipGap .ahead{color:#77edce}</style>
+<div id="lineTip" role="tooltip" hidden></div><div id="lineDot" hidden></div><main><header><h1>テストのバーンダウン</h1><button id=save>データを保存</button><button id=load>読み込み</button><input hidden type=file id=file accept=".json"></header>
 <nav id=tabs></nav><div id=note class=warn>日程・休日・総件数・日別の予定と実績は「予実一括入力」で変更できます。</div>
 <section id=bulk hidden><div class=row><h2>スプリント別の日程</h2><button id=clearOpen>一括初期化</button></div>
-<div id=clearPanel hidden class="row controls"><label>対象 <select id=scope><option value="all">全スプリント</option><option value="0">sprint01</option><option value="1">sprint02</option><option value="2">sprint03</option><option value="3">sprint04</option></select></label>
+<div id=eventTools class="row eventActions"><small>イベントは全体グラフに表示されます。予実の初期化では削除されません。</small><button data-events="all">イベント一覧</button><button class="primary" data-events="add">イベントを追加</button></div><div id=clearPanel hidden class="row controls"><label>対象 <select id=scope><option value="all">全スプリント</option><option value="0">sprint01</option><option value="1">sprint02</option><option value="2">sprint03</option><option value="3">sprint04</option></select></label>
 <label>項目 <select id=what><option value="actual">実績のみ</option><option value="plan">日別予定のみ</option><option value="targets">総件数の指定のみ</option><option value="counts">予定・実績・総件数</option><option value="full">日程と全件数（共通の休日は保持）</option></select></label><button id=clearBulk>初期化を確認</button><button id=closeClear>閉じる</button></div>
-<p>設計と実施の開始予定日をそれぞれ指定します。作業日数（1〜90日）は両工程で共通です。休日は翌作業日へ繰り越します。開始日を変えると、その工程の予定と実績が作業日の順番を保って移動します。</p>
-<div class=rowscroll><table><thead><tr><th>スプリント</th><th>設計開始予定日</th><th>実施開始予定日</th><th>作業日数</th><th>土日を除く</th><th>設計最終日</th><th>実施最終日</th></tr></thead><tbody id=schedule></tbody></table></div>
+<p>設計と実施の開始予定日と作業日数（各1〜90日）を個別に指定します。総件数が設定されている場合、日数を変えた工程だけ予定を均等に再配分します。休日は翌作業日へ繰り越します。開始日を変えると、その工程の予定と実績が作業日の順番を保って移動します。</p>
+<div class=rowscroll><table><thead><tr><th>スプリント</th><th>設計開始予定日</th><th>設計作業日数</th><th>実施開始予定日</th><th>実施作業日数</th><th>土日を除く</th><th>設計最終日</th><th>実施最終日</th></tr></thead><tbody id=schedule></tbody></table></div>
 <div id=offpanel><div class=row><h2>共通の休日</h2><label><input type=checkbox id=jp> 日本の祝日・振替休日などを除く</label></div>
 <p>祝日の自動除外は2026・2027年に対応しています。ほかの年の祝日や会社の休業日は下で追加してください。 <a target="_blank" rel="noopener" href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府の祝日一覧</a></p>
 <div class=row><label>休業日 <input type=date id=fromDay max="9999-12-31"></label><label>終了日（任意） <input type=date id=toDay max="9999-12-31"></label><button id=addOff>追加</button></div><div id=offList></div></div>
-<div class="row controls"><h2>スプリント別の総件数</h2></div><p>総件数が空欄の場合は日別予定の合計を使います。総件数や日数を変更すると、その工程の予定を作業日に均等配分します。日別に手動調整した予定も再配分されます。実績は保持します。</p>
+<div class="row controls"><h2>スプリント別の総件数</h2></div><p>最初に工程ごとの総件数を指定します。総件数や作業日数を変えると、その工程の予定を均等に再配分します。実績は完了件数を保ち、残件数を再計算します。</p>
 <div class=rowscroll><table><thead><tr><th>スプリント</th><th>設計総件数</th><th>実施総件数</th></tr></thead><tbody id=targets></tbody></table></div>
 <div class="row controls"><h2>日別の予実（件）</h2><div class=row id=jump></div></div>
-<p>黄色い欄に予定、青い欄に当日の実績を入力します。実績がない日は 0、未報告の日は空欄にします。重複日は日付を1回だけ表示します。各欄の上下の並びは左端のスプリント名と対応します。「―」は工程の期間外です。</p>
-<div id=sharedDays></div><p role=status id=bulkmsg></p><div id=sheet><table><thead><tr><th>スプリント</th><th>作業日</th><th>設計（予定）</th><th>設計（実績）</th><th>実施（予定）</th><th>実施（実績）</th><th>設計残</th><th>実施残</th></tr></thead><tbody id=entries></tbody></table></div>
-<small>Enter で同じスプリントの次の作業日に移動します。Excelからはスプリントごとに、表と同じ順番で最大4列を貼り付けられます。総件数は4スプリント分の2列を貼り付けられます。期間外は空欄にしてください。空欄はスキップします。</small></section>
+<div class="row" style="padding:10px;background:#eef4f8;border-radius:10px"><label>予定の入力 <select id=planMode><option value="left">予定残件数</option><option value="daily">当日の予定件数</option></select></label><label>実績の入力 <select id=actualMode><option value="left">実績残件数</option><option value="daily">当日の完了件数</option></select></label></div>
+<p id=modeGuide></p><p>黄色が予定、青が実績です。残件数が変わらない日は前回と同じ数を入力し、未報告は空欄にします。残件数の 0 は完了です。残累計は総件数からその日までの完了件数を引いた値です。合計行の残累計は選択したスプリントの最新の残件数を合算します。</p>
+<div class="row" id="sprintFilter" role="group" aria-label="日別表と合計に表示するスプリント"><strong>表示対象</strong><label><input type="checkbox" id="pick0" checked> sprint01</label><label><input type="checkbox" id="pick1" checked> sprint02</label><label><input type="checkbox" id="pick2" checked> sprint03</label><label><input type="checkbox" id="pick3" checked> sprint04</label><button type="button" id="pickAll">全選択</button><button type="button" id="pickNone">全解除</button></div>
+<div id=sharedDays></div><p role=status id=bulkmsg></p><div id=sheet><table><thead><tr><th>スプリント</th><th>作業日</th><th id="inputTitle0"></th><th id="inputTitle1"></th><th id="inputTitle2"></th><th id="inputTitle3"></th><th id="inputTitle4"></th><th id="inputTitle5"></th></tr><tr id=inputTotals><th colspan=2><span id="selectedLabel" aria-live="polite"></span></th><th><small style="color:#d2e9fa;display:block;font-size:11px">予定累計</small><span id="count0">–</span></th><th><small style="color:#d2e9fa;display:block;font-size:11px">実績合計</small><span id="count1">–</span></th><th><small style="color:#d2e9fa;display:block;font-size:11px">残累計</small><span id="count2">–</span></th><th><small style="color:#d2e9fa;display:block;font-size:11px">予定累計</small><span id="count3">–</span></th><th><small style="color:#d2e9fa;display:block;font-size:11px">実績合計</small><span id="count4">–</span></th><th><small style="color:#d2e9fa;display:block;font-size:11px">残累計</small><span id="count5">–</span></th></tr></thead><tbody id=entries></tbody></table></div>
+<small>Enter で同じスプリントの次の作業日に移動します。Excelからはスプリントごとに、選択中の入力方式で4列（設計予定、設計実績、実施予定、実施実績）までを貼り付けられます。総件数は4スプリント分の2列を貼り付けられます。期間外は空欄にしてください。空欄はスキップします。</small></section>
 <div id=settings class="bar row"><span id=period></span></div>
-<section id=graph><div id=cards></div><div class=row><h2 id=caption></h2><small>凡例で表示する線を選択できます</small></div><div class=legend id=legend></div><small id=same></small><div id=plot></div><div id=overlap></div><p id=explain></p></section><section id=overview></section><section id=detail><div id=err role=status></div><details><summary id=title></summary><div style="overflow:auto"><table><thead><tr><th rowspan=2>作業日</th><th colspan=4 style="background:#def4ef;color:#08766c">テスト設計（件）</th><th colspan=4 style="background:#e9edff;color:#4859ba">テスト実施（件）</th></tr><tr id=cols></tr></thead><tbody id=rows></tbody></table></div></details></section>
+<section id=graph><div id=cards></div><div class=row><h2 id=caption></h2><small>線にカーソルを合わせるかタップすると詳細を表示します。凡例で表示を切り替えられます。</small></div><div class=legend id=legend></div><small id=same></small><div id=plot></div><div class="row eventActions" id=eventBar><small id=eventHint></small><button data-events="all">イベント一覧</button><button class=primary data-events="add">イベントを追加</button></div><div id=overlap></div><p id=explain></p></section><section id=overview></section><section id=detail><div id=err role=status></div><details><summary id=title></summary><div style="overflow:auto"><table><thead><tr><th rowspan=2>作業日</th><th colspan=4 style="background:#def4ef;color:#08766c">テスト設計（件）</th><th colspan=4 style="background:#e9edff;color:#4859ba">テスト実施（件）</th></tr><tr id=cols></tr></thead><tbody id=rows></tbody></table></div></details></section>
 <footer id=foot><span id=status></span> 「データを保存」で4スプリント分をJSON形式で書き出せます。日数を短くすると範囲外の入力は集計から外れ、日数を戻すと再表示されます。</footer></main>
-<script>
-const $=x=>document.getElementById(x),names=['sprint01','sprint02','sprint03','sprint04'],key='bdDailyStartsV1',blank=()=>({start:'',runStart:'',days:10,week:true,r:Array.from({length:90},()=>[null,null,null,null])})
+<dialog id=eventPanel aria-labelledby=eventHeading><div class="row dialogTop"><h2 id=eventHeading>イベント</h2><button type=button id=closeEvent>閉じる</button></div><div id=eventContent></div></dialog><script>
+const $=x=>document.getElementById(x),names=['sprint01','sprint02','sprint03','sprint04'],key='bdRemainingV1',blank=()=>({start:'',runStart:'',days:10,runDays:10,week:true,r:Array.from({length:90},()=>[null,null,null,null])})
+function duration(o,j){return Number(j)===1?o.runDays:o.days}
 function sample(i){
 const [start,dp,da,ep,ea]=[
 ['2026-06-01',[16,16,15,13,12,10,8,6,4,0],[12,14,17,16,13,12,8,5,3,0],[0,4,8,10,12,14,14,14,12,12],[0,3,7,10,10,13,17,15,14,11]],
@@ -35,23 +38,34 @@ const [start,dp,da,ep,ea]=[
 ][i],o=blank();o.start=o.runStart=start;dp.forEach((v,k)=>o.r[k]=[v,da[k]??null,ep[k],ea[k]??null]);o.targets=[0,2].map(j=>o.r.reduce((a,row)=>a+(row[j]??0),0));[0,1].forEach(j=>spread(o,j));return o}
 function spread(o,j){
 let t=o.targets?.[j];if(t==null)return
-for(let d=0;d<o.days;d++)o.r[d][j*2]=Math.round((d+1)*t/o.days)-Math.round(d*t/o.days)}
+for(let d=0;d<duration(o,j);d++)o.r[d][j*2]=Math.round((d+1)*t/duration(o,j))-Math.round(d*t/duration(o,j))}
 let data=names.map((_,i)=>sample(i)),idx=-1,s,dates=[]
-function valid(a){return Array.isArray(a)&&a.length===4&&a.every(o=>o&&(o.targets===undefined||Array.isArray(o.targets)&&o.targets.length===2&&o.targets.every(v=>v===null||Number.isInteger(v)&&v>=0&&v<=999999))&&Number.isInteger(o.days)&&o.days>=1&&o.days<=90&&typeof o.week==='boolean'&&typeof o.start==='string'&&(!o.start||(/^\d{4}-\d\d-\d\d$/.test(o.start)&&!isNaN(Date.parse(o.start))))&&(o.runStart===undefined||typeof o.runStart==='string'&&(!o.runStart||(/^\d{4}-\d\d-\d\d$/.test(o.runStart)&&!isNaN(Date.parse(o.runStart)))))&&Array.isArray(o.r)&&o.r.length===90&&o.r.every(r=>Array.isArray(r)&&r.length===4&&r.every(n=>n===null||Number.isInteger(n)&&n>=0&&n<=999999)))}
+function valid(a){return Array.isArray(a)&&a.length===4&&a.every(o=>o&&(o.targets===undefined||Array.isArray(o.targets)&&o.targets.length===2&&o.targets.every(v=>v===null||Number.isInteger(v)&&v>=0&&v<=999999))&&Number.isInteger(o.days)&&o.days>=1&&o.days<=90&&(o.runDays===undefined||Number.isInteger(o.runDays)&&o.runDays>=1&&o.runDays<=90)&&typeof o.week==='boolean'&&typeof o.start==='string'&&(!o.start||(/^\d{4}-\d\d-\d\d$/.test(o.start)&&!isNaN(Date.parse(o.start))))&&(o.runStart===undefined||typeof o.runStart==='string'&&(!o.runStart||(/^\d{4}-\d\d-\d\d$/.test(o.runStart)&&!isNaN(Date.parse(o.runStart)))))&&Array.isArray(o.r)&&o.r.length===90&&o.r.every(r=>Array.isArray(r)&&r.length===4&&r.every(n=>n===null||Number.isInteger(n)&&Math.abs(n)<=999999)))}
 let jp=true,closed=[]
+let modes=['left','left']
 const holidays=new Set(['01-01 01-12 02-11 02-23 03-20 04-29 05-03 05-04 05-05 05-06 07-20 08-11 09-21 09-22 09-23 10-12 11-03 11-23','01-01 01-11 02-11 02-23 03-21 03-22 04-29 05-03 05-04 05-05 07-19 08-11 09-20 09-23 10-11 11-03 11-23'].flatMap((list,i)=>list.split(' ').map(d=>(2026+i)+'-'+d)))
-function pack(){return JSON.stringify({data,jp,closed})}
+let events=[
+{date:'2026-06-04',scope:'sprint01',title:'設計レビュー完了',note:'指摘事項を反映し、レビュー済みのケースを実施担当に共有しました。',demo:true},
+{date:'2026-06-17',scope:'sprint02',title:'テスト環境の停止',note:'午前中は実施を中断し、午後から再開しました。',demo:true},
+{date:'2026-06-17',scope:'sprint02',title:'再テストの日程を調整',note:'中断したケースは翌日の午前中に再実施する予定です。',demo:true},
+{date:'2026-07-09',scope:'sprint04',title:'並行作業を開始',note:'sprint03 の実施と並行して、sprint04 のテスト設計を開始しました。',demo:true}]
+const scopes=['全体',...names]
+function validEvent(e){return !!e&&typeof e.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(e.date)&&!isNaN(Date.parse(e.date))&&new Date(e.date).toISOString().slice(0,10)===e.date&&scopes.includes(e.scope)&&typeof e.title==='string'&&e.title.trim().length>0&&e.title.length<=100&&typeof e.note==='string'&&e.note.length<=2000&&(e.demo===undefined||typeof e.demo==='boolean')}
+function pack(){return JSON.stringify({data,jp,closed,events,modes})}
 function parseConfig(a){
 if(Array.isArray(a))a={data:a,jp:false,closed:[]}
 if(!a||!valid(a.data)||typeof a.jp!=='boolean'||!Array.isArray(a.closed)||!a.closed.every(v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x))&&v[0]<=v[1]))throw Error()
-a.data.forEach(o=>o.runStart??=o.start);return a}
-try{let a=parseConfig(JSON.parse(localStorage.getItem(key)));({data,jp,closed}=a)}catch{}
+if(a.events===undefined)a.events=[]
+if(!Array.isArray(a.events)||!a.events.every(validEvent))throw Error()
+if(!Array.isArray(a.modes)||a.modes.length!==2||!a.modes.every(m=>['daily','left'].includes(m)))a.modes=['left','left']
+a.data.forEach(o=>{o.runStart??=o.start;o.runDays??=o.days});return a}
+try{let a=parseConfig(JSON.parse(localStorage.getItem(key)));({data,jp,closed,events,modes}=a)}catch{}
 function store(){try{localStorage.setItem(key,pack());$('status').textContent='ブラウザに保存済み。'}catch{$('status').textContent='自動保存できません。手動で保存してください。'}}
 $('cols').innerHTML='<th>予定</th><th>実績</th><th>予定残</th><th>実績残</th>'.repeat(2)
 function dateKeys(o,j=0){let start=j?o.runStart:o.start
-if(!start)return Array.from({length:o.days},(_,i)=>'~'+data.indexOf(o)+'-'+String(i+1).padStart(2,'0'))
+if(!start)return Array.from({length:duration(o,j)},(_,i)=>'~'+data.indexOf(o)+'-'+String(i+1).padStart(2,'0'))
 let d=new Date(start+'T00:00:00Z'),keys=[]
-while(keys.length<o.days){
+while(keys.length<duration(o,j)){
 let key=d.toISOString().split('T')[0],skip=closed.find(([a,b])=>a<=key&&key<=b)
 if(skip)d=new Date(skip[1]+'T00:00:00Z')
 else if(!(jp&&holidays.has(key))&&!(o.week&&[0,6].includes(d.getUTCDay())))keys.push(key)
@@ -74,7 +88,7 @@ if(!closed.some(t=>t[0]===a&&t[1]===b))closed.push([a,b])
 closed.sort();$('fromDay').value=$('toDay').value='';buildEntries();store()}
 $('offList').onclick=e=>{let i=e.target.dataset.remove;if(i==null)return;closed.splice(+i,1);buildEntries();store()}
 function budget(o,j){
-let rows=o.r.slice(0,o.days),planned=rows.reduce((t,r)=>t+(r[2*j]??0),0),target=o.targets?.[j],total=target??planned,hasPlan=rows.some(r=>r[2*j]!=null)
+let rows=o.r.slice(0,duration(o,j)),planned=rows.reduce((t,r)=>t+(r[2*j]??0),0),target=o.targets?.[j],total=target??planned,hasPlan=rows.some(r=>r[2*j]!=null)
 return {planned,total,hasPlan,ok:target!=null||hasPlan,delta:total-planned}}
 let axis=[],positions=[],lanes=[]
 function timeline(){
@@ -91,11 +105,12 @@ shared.push('<tr><td>'+x+'</td><td>'+active.map(([i])=>names[i]).join('、')+'</
 $('overlap').innerHTML=shared.length?'<details><summary>同時に稼働する日が '+shared.length+' 日あります。日別の合計予定を表示</summary><div class=rowscroll><table><tr><th>日付</th><th>対象</th><th>設計予定（件）</th><th>実施予定（件）</th></tr>'+shared.join('')+'</table></div></details>':''
 }
 function show(){
+hideLineTip()
 $('save').hidden=$('load').hidden=idx>=0
 $('status').hidden=idx>=0
 $('foot').hidden=idx>=0
 $('bulk').hidden=idx!==-2
-$('graph').hidden=idx===-2
+$('graph').hidden=idx===-2;$('eventBar').hidden=idx!==-1
 $('detail').hidden=$('settings').hidden=idx<0
 $('overview').hidden=$('explain').hidden=idx!==-1
 s=data[idx];$('tabs').innerHTML='<button data-i="-1" class="'+(idx===-1?'on':'')+'">全体</button><button data-i="-2" class="'+(idx===-2?'on':'')+'">予実一括入力</button>'+names.map((x,i)=>'<button class="'+(idx===i?'on':'')+'" data-i="'+i+'">'+x+'</button>').join('')
@@ -105,7 +120,7 @@ if(idx<0){timeline();draw();return}
 $('title').textContent=names[idx]+'　日別の進捗（件）'
 
 rebuild();s={days:lanes[idx].length,start:true};dates=lanes[idx].map(x=>x.startsWith('~')?'未定'+Number(x.slice(-2)):dateLabel(x))
-$('period').textContent=names[idx]+'　'+periodText(idx,0)+'　／　'+periodText(idx,1)+'　各'+data[idx].days+'作業日'
+$('period').textContent=names[idx]+'　'+[0,1].map(j=>periodText(idx,j)+'（'+duration(data[idx],j)+'作業日）').join('　／　')
 $('rows').innerHTML=dates.map((x,i)=>'<tr><td>'+x+'</td>'+[0,2].map(j=>[j,j+1].map(k=>'<td>'+(data[idx].r[dayIndex(idx,i,j/2)]?.[k]??'–')+'</td>').join('')+'<td></td><td></td>').join('')+'</tr>').join('')
 draw()}
 function draw(){if(idx===-2)return;if(idx<0)return overall()
@@ -117,13 +132,13 @@ for(let i=0;i<s.days;i++){
 let d=dayIndex(idx,i,j),row=o.r[d],actual=row?.[2*j+1]
 P.push(P[i]-(row?.[2*j]??0))
 if(row&&actual==null&&gap<0)gap=i
-if(row&&gap<0){done+=actual;A.push(total-done);n=i+1}else A.push(null)
+if(row&&actual!=null){done+=actual;A.push(total-done);n=i+1}else A.push(null)
 let cells=$('rows').rows[i].cells;cells[3+j*4].textContent=ok&&row?P[i+1]:'–';cells[4+j*4].textContent=ok?(A[i+1]??'–'):'–'}
 let diff=P[n]-A[n]
-if(gap>=0&&o.r.slice(dayIndex(idx,gap,j)+1,o.days).some(r=>r[2*j+1]!=null))warnings.push(name+'の'+dates[gap]+'の実績が空欄です。集計はその前日までです。')
+if(gap>=0&&o.r.slice(dayIndex(idx,gap,j)+1,duration(o,j)).some(r=>r[2*j+1]!=null))warnings.push(name+'の'+dates[gap]+'の実績が空欄です。後日の報告はその報告日に反映されます。')
 if(ok&&A[n]<0)warnings.push(name+'の完了数が予定総数を超えています。')
 if(!ok&&n)warnings.push(name+'の予定を入力してください。')
-series.push({name,c,ok,P,A,n,total})
+series.push({name,c,ok,P,A,n,total,canCompare:()=>hasPlan})
 return '<article style="--c:'+c+'"><div class=row><h2>'+name+'</h2><small>'+(n?dates[n-1]+' 時点':'実績未入力')+'</small></div><div class=row>残り <strong>'+(ok?A[n]:'–')+'</strong> 件 <small>／ 全 '+(ok?total:'–')+' 件</small><b class="'+(diff<0?'warn':'')+'">'+(!hasPlan||!n?'比較待ち':diff===0?'予定どおり':Math.abs(diff)+'件'+(diff<0?'遅れ':'先行'))+'</b></div></article>'}).join('')
 $('err').textContent=warnings.join('　')
 render(series)}
@@ -138,11 +153,11 @@ function cells(t,a,has,reported){return '<td>'+(has?t:'–')+'</td><td>'+(report
 data.forEach((o,i)=>{
 let {total:t,ok:has,delta}=budgets[i],a=0,reported=false,gap=false
 if(delta)issues.push(names[i]+' '+name+' '+(delta>0?'未配分':'超過')+Math.abs(delta)+'件')
-for(let d=0;d<o.days;d++){
+for(let d=0;d<duration(o,j);d++){
 let slot=daily[axis.indexOf(work[i][j][d])],v=o.r[d][k+1]
 slot.p+=o.r[d][k]??0
-if(v==null)gap=true
-if(gap){slot.missing++;if(v!=null&&!issues.includes(names[i]+name))issues.push(names[i]+name);continue}
+
+if(v==null){slot.missing++;continue}
 reported=true;a+=v;slot.a+=v;slot.reports++}
 if(!has&&reported)issues.push(names[i]+name+'（予定なし）')
 sums[i].push(cells(t,a,has,reported))})
@@ -150,19 +165,83 @@ daily.forEach((day,m)=>{P.push(P.at(-1)-day.p);remaining-=day.a;A.push(day.repor
 let partial=daily.filter(d=>d.reports&&d.missing).length
 if(partial)issues.push(name+'で一部のスプリントだけが報告済みの日が'+partial+'日あります')
 sums[4].push(cells(total,total-remaining,ok,n>0))
-let compared=n>0&&budgets.every((b,i)=>axis.indexOf(work[i][j][0])>=n||b.hasPlan||(!b.total&&!data[i].r.slice(0,data[i].days).some(r=>r[k+1]!=null)))
-return {name,c,ok,P,A,n,total,remaining,compared,diff:P[n]-remaining}})
+const canCompare=point=>budgets.every((b,i)=>axis.indexOf(work[i][j][0])>=point||b.hasPlan||(!b.total&&!data[i].r.slice(0,duration(data[i],j)).some(r=>r[k+1]!=null)))
+let compared=n>0&&canCompare(n)
+return {name,c,ok,P,A,n,total,remaining,compared,canCompare,diff:P[n]-remaining}})
 $('cards').innerHTML=series.map(({name,c,ok,total,n,remaining,compared,diff})=>'<article style="--c:'+c+'"><div class=row><h2>'+name+'</h2><small>完了 '+(n?total-remaining:'–')+' 件 ／ 全 '+(ok?total:'–')+' 件</small></div><div class=row>残り <strong>'+(ok?remaining:'–')+'</strong> 件<b>進捗率 '+(total&&n?Math.round(1000*(total-remaining)/total)/10+'%':'–')+'</b></div><div class="row variance"><small>'+(n?dates[n-1]+' までの累計':'実績未入力')+'</small><b class="'+(compared&&diff<0?'warn':'')+'">'+(!compared?'比較待ち':diff===0?'予定どおり（差0件）':Math.abs(diff)+'件'+(diff<0?'遅れ':'先行'))+'</b></div></article>').join('')
 $('overview').innerHTML='<h2>スプリント別の進捗（件）</h2><table><thead><tr><th rowspan="2">スプリント</th><th colspan="4" style="background:#def4ef">テスト設計</th><th colspan="4" style="background:#e9edff">テスト実施</th></tr><tr>'+('<th>予定総数</th><th>完了</th><th>残り</th><th>進捗率</th>').repeat(2)+'</tr></thead><tbody>'+sums.map((row,i)=>'<tr><td>'+(i===4?'全体':'<button data-i="'+i+'">'+names[i]+'</button>')+'</td>'+row.join('')+'</tr>').join('')+'</tbody></table>'
-$('explain').textContent='遅れは、各工程の最終報告日までの累計予定件数から、報告済みの完了件数を引いた値です。横軸は作業日順です。黄色の帯は複数スプリントの稼働日で、同日の予定と報告済みの実績をそれぞれ合算します。実績は各スプリントの最初の空欄の手前まで集計します。'+(issues.length?' 要確認　'+issues.join('、'):'')
+$('explain').textContent='遅れは、各工程の最終報告日までの累計予定件数から、報告済みの完了件数を引いた値です。横軸は作業日順です。黄色の帯は複数スプリントの稼働日で、同日の予定と報告済みの実績をそれぞれ合算します。未報告の日は実績を描かず、次の報告日に反映します。'+(issues.length?' 要確認　'+issues.join('、'):'')
 render(series)}
 $('overview').onclick=e=>{if(e.target.dataset.i!=null){idx=+e.target.dataset.i;show()}}
+function hideLineTip(){
+$('lineTip').hidden=true;$('lineDot').hidden=true
+}
+function lineHit(lines,x,y,tolerance){
+let best=null
+for(let line of lines){
+let prev=null
+for(let point of line.points){
+if(!point){prev=null;continue}
+let a=prev||point,dx=point.x-a.x,dy=point.y-a.y
+let f=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1)))
+let distance=Math.hypot(x-a.x-f*dx,y-a.y-f*dy)
+if(distance<=tolerance&&(!best||distance<best.distance)){
+best={distance,point:f<0.5?a:point,line}}
+prev=point
+}}
+return best
+}
+function tipDetails(lines,hit,keys){
+let p=hit.point,key=keys[p.i-1]
+let day=p.i===0?'開始時（作業開始前）':key.startsWith('~')?'開始日未設定　'+dateLabel(key):key.slice(0,4)+'/'+dateLabel(key)
+let rows=lines.filter(line=>line.points[p.i]?.v===p.v)
+return '<div class="tipDate">'+day+'</div>'+rows.map(line=>{
+let rate=line.total?((line.total-p.v)*100/line.total).toFixed(1)+'%':'–'
+let variance=''
+if(line.plan&&p.i>0){
+if(!line.canCompare(p.i))variance='<div class="tipGap">予定未設定のため比較できません</div>'
+else{
+let planned=line.plan[p.i],gap=planned-p.v
+let status=gap===0?'予定どおり（差0件）':Math.abs(gap).toLocaleString('ja-JP')+'件'+(gap<0?'遅れ':'先行')
+variance='<div class="tipGap"><span>予定残 '+planned.toLocaleString('ja-JP')+' 件</span><strong class="'+(gap<0?'behind':gap>0?'ahead':'')+'">'+status+'</strong></div>'
+}}
+return '<div class="tipRow"><span class="tipName" style="--swatch:'+line.swatch+'">'+line.name+'</span><span><span class="tipLabel">残り</span>'+p.v.toLocaleString('ja-JP')+' 件</span><span><span class="tipLabel">進捗率</span>'+rate+'</span></div>'+variance
+}).join('')
+}
+function bindLineTips(lines,keys){
+const plot=$('plot'),tip=$('lineTip'),dot=$('lineDot')
+function pointAt(e){
+if(e.target.closest('.eventPin'))return hideLineTip()
+const svg=plot.querySelector('svg'),matrix=svg?.getScreenCTM()
+if(!matrix||!matrix.a||!matrix.d)return hideLineTip()
+let hit=lineHit(lines,(e.clientX-matrix.e)/matrix.a,(e.clientY-matrix.f)/matrix.d,(e.pointerType==='touch'?18:9)/Math.abs(matrix.a))
+if(!hit)return hideLineTip()
+const x=matrix.e+hit.point.x*matrix.a,y=matrix.f+hit.point.y*matrix.d
+tip.innerHTML=tipDetails(lines,hit,keys)
+tip.hidden=dot.hidden=false
+dot.style.setProperty('--dot',hit.line.color);dot.style.left=x+'px';dot.style.top=y+'px'
+let width=tip.offsetWidth,height=tip.offsetHeight,screenWidth=window.innerWidth,screenHeight=window.innerHeight
+let left=x+18+width<screenWidth-8?x+18:x-18-width,top=y-height/2
+if(left<8){left=x-width/2;top=y-height-20>8?y-height-20:y+20}
+tip.style.left=Math.max(8,Math.min(left,screenWidth-width-8))+'px'
+tip.style.top=Math.max(8,Math.min(top,screenHeight-height-8))+'px'
+}
+plot.onpointermove=pointAt;plot.onpointerdown=pointAt
+plot.onpointerleave=e=>{if(e.pointerType!=='touch')hideLineTip()}
+plot.onpointercancel=hideLineTip
+}
+window.addEventListener('scroll',hideLineTip,true)
+window.addEventListener('blur',hideLineTip)
+window.addEventListener('keydown',e=>{if(e.key==='Escape')hideLineTip()})
+window.addEventListener('pointerdown',e=>{if(!$('plot').contains(e.target))hideLineTip()})
 function render(series){
+hideLineTip()
+const hoverLines=[]
 $('caption').textContent=(idx<0?'全体（sprint01〜04）':names[idx])+'　残件数の推移（件）'
 if(!$('legend').innerHTML)$('legend').innerHTML=series.map(({c,name})=>['予定残','実績残'].map((label,k)=>'<label style="--ink:'+c+'"><input type=checkbox checked><span class="'+(k?'actual':'plan')+'"></span>'+name.slice(3)+' '+label+'</label>').join('')).join('')
 const visible=Array.from($('legend').querySelectorAll('input'),x=>x.checked)
 const width=Math.max(340,$('plot').clientWidth||960),height=width<550?232:294
-const max=Math.max(1,...series.map(t=>t.total)),low=Math.min(0,...series.filter(t=>t.ok).map(t=>Math.min(t.A[t.n],t.P.at(-1)))),unit=10**Math.floor(Math.log10((max-low)/5)),step=Math.max(1,Math.ceil((max-low)/5/unit)*unit),top=Math.ceil(max/step)*step,bottom=Math.floor(low/step)*step
+const max=Math.max(1,...series.map(t=>t.total)),low=Math.min(0,...series.filter(t=>t.ok).map(t=>Math.min(...t.A.filter(v=>v!=null),...t.P))),unit=10**Math.floor(Math.log10((max-low)/5)),step=Math.max(1,Math.ceil((max-low)/5/unit)*unit),top=Math.ceil(max/step)*step,bottom=Math.floor(low/step)*step
 const left=Math.max(idx<0?78:40,Math.max(String(top).length,String(bottom).length)*9+12),X=i=>left+(width-left-25)*i/s.days,Y=v=>16+(height-55)*(top-v)/(top-bottom)
 let g='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="テスト設計とテスト実施の予定残・実績残">'
 for(let v=bottom;v<=top;v+=step)g+='<path stroke="'+(v?'#e0e7ef':'#a7b7c8')+'" d="M'+left+' '+Y(v)+'H'+(width-25)+'"/><text x="'+(left-10)+'" y="'+(Y(v)+5)+'" text-anchor="end">'+v+'</text>'
@@ -189,18 +268,34 @@ for(let k of [0,1])series.forEach(({c,name,ok,P,A,n},j)=>{
 if(!ok||!visible[2*j+k]||k&&!n)return
 count++
 let points=k?A:P
+hoverLines.push({plan:k?P:null,canCompare:series[j].canCompare,name:name+'（'+(k?'実績':'予定')+'）',color:c,swatch:j?'#abb6ff':'#52ddc7',total:series[j].total,points:points.map((v,i)=>v==null?null:{x:X(i),y:Y(v),v,i})})
 if(k){
 let prev=null
 points.forEach((v,i)=>{if(v==null){prev=null;return}
 if(prev!=null)g+='<line x1="'+X(i-1)+'" y1="'+Y(prev)+'" x2="'+X(i)+'" y2="'+Y(v)+'" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7"/>'
 prev=v
-g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===n?5:s.days>65?1.8:3.2)+'" fill="'+c+'" stroke="white"><title>'+name+' '+(i?dates[i-1]:'開始')+' 残り '+v+' 件</title></circle>'})
+g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===n?5:s.days>65?1.8:3.2)+'" fill="'+c+'" stroke="white"/>'})
 return}
 g+='<polyline stroke="'+c+'" fill="none" stroke-linejoin="round" '+(k?'stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7"':'stroke-width="'+(samePlan&&!j?5:2.3)+'" opacity=".87"')+' points="'+points.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'
 if(k)points.forEach((v,i)=>{let x=X(i),y=Y(v),r=i===n?5:s.days>40?2:3.6
-g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white"><title>'+name+'　'+(i?dates[i-1]:'開始')+'　残り '+v+' 件</title></circle>'})
+g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white"/>'})
 })
-$('plot').innerHTML=count?g+'</svg>':'<p style="text-align:center;padding:48px 0">'+(series.some(t=>t.ok)?'表示できる線がありません。凡例と入力内容をご確認ください。':'日別の予定を入力するとグラフが表示されます。')+'</p>'
+let pins=''
+if(idx===-1){
+const groups=eventGroups(axis,X)
+const shown=groups.reduce((n,g)=>n+g.ids.length,0)
+$('eventHint').textContent=events.length?(count&&shown?'茶色の番号を押すと詳細を表示します。':'')+' イベント '+events.length+'件'+(events.length>shown?'（期間外 '+(events.length-shown)+'件は一覧で確認）':'')+(events.some(e=>e.demo)?'　入力例を含みます。':''):'イベントを登録すると、該当日に番号が付きます。'
+if(count&&groups.length){
+let ht=height+136
+g=g.replace('viewBox="0 -96 '+width+' '+(height+96)+'"','viewBox="0 -136 '+width+' '+ht+'"')
+g+='<text x="'+(left-8)+'" y="-110" text-anchor="end" style="font-size:12px;fill:#914417">イベント</text>'
+for(let [n,group] of groups.entries()){
+let desc=group.ids.map(i=>events[i].date+' '+events[i].title).join(' / ')
+for(let x of group.xs)g+='<path d="M'+group.x+' -104 L'+x+' -94 V'+(height-39)+'" stroke="#b1622d" stroke-width="1.2" opacity=".7" stroke-dasharray="3 4" fill="none" pointer-events="none"/>'
+pins+='<button type="button" class="eventPin" data-ids="'+group.ids.join(',')+'" style="left:'+100*group.x/width+'%;top:'+100*21/ht+'%" aria-label="'+escapeEvent(desc)+'" title="'+escapeEvent(desc)+'"><span>'+(n+1)+'</span></button>'
+}}}
+$('plot').innerHTML=count?g+'</svg>'+pins:'<p style="text-align:center;padding:48px 0">'+(series.some(t=>t.ok)?'表示できる線がありません。凡例と入力内容をご確認ください。':'日別の予定を入力するとグラフが表示されます。')+'</p>'
+bindLineTips(hoverLines,idx<0?axis:lanes[idx])
 }
 $('legend').onchange=draw
 window.addEventListener('resize',draw)
@@ -209,22 +304,39 @@ const colMap=[0,2,1,3],displayOrder=[0,2,1,3]
 function endDate(o,j){return (j?o.runStart:o.start)?dateKeys(o,j).at(-1).replaceAll('-','/'):'未設定'}
 $('schedule').onchange=e=>{
 let t=e.target,{i,field}=t.dataset,o=data[i]
-if(!o||!['start','runStart','days','week'].includes(field))return
+if(!o||!['start','runStart','days','runDays','week'].includes(field))return
 if(!t.checkValidity()){t.reportValidity();t.value=o[field];return}
-if(field==='days'&&o.days===+t.value)return
-o[field]=field==='week'?t.checked:field==='days'?+t.value:t.value
-if(field==='days')[0,1].forEach(j=>spread(o,j))
+let phase=field==='days'?0:field==='runDays'?1:null
+if(phase!==null&&o[field]===+t.value)return
+o[field]=field==='week'?t.checked:phase!==null?+t.value:t.value
+if(phase!==null)spread(o,phase)
 for(let j of [0,1])$('end'+i+j).textContent=endDate(o,j)
 buildEntries(true);store()}
+const selectedSprints=new Set([0,1,2,3])
+function applySelection(){
+selectedSprints.clear()
+names.forEach((name,i)=>{if($('pick'+i).checked)selectedSprints.add(i)})
+buildEntries(true)}
+$('sprintFilter').onchange=applySelection
+for(let [button,value] of [['pickAll',true],['pickNone',false]])$(button).onclick=()=>{names.forEach((name,i)=>$('pick'+i).checked=value);applySelection()}
 function buildEntries(keepSchedule=false){
 $('jp').checked=jp
 $('offList').innerHTML=closed.map(([a,b],i)=>'<button data-remove="'+i+'" title="この休業日を削除">'+a+(b===a?'':' ～ '+b)+'　×</button>').join('')
 rebuild();let active=lanes
-if(!keepSchedule)$('schedule').innerHTML=data.map((o,i)=>'<tr><td>'+names[i]+'</td><td><input data-i="'+i+'" data-field="start" aria-label="'+names[i]+' 設計開始予定日" type=date min="0001-01-01" max="9998-12-31" value="'+o.start+'"></td><td><input data-i="'+i+'" data-field="runStart" aria-label="'+names[i]+' 実施開始予定日" type=date min="0001-01-01" max="9998-12-31" value="'+o.runStart+'"></td><td><input data-i="'+i+'" data-field="days" aria-label="'+names[i]+' 日数" type=number required min=1 max=90 step=1 value="'+o.days+'"></td><td><input type=checkbox data-i="'+i+'" data-field="week" aria-label="'+names[i]+' 土日を除く" '+(o.week?'checked':'')+'></td><td id="end'+i+'0">'+endDate(o,0)+'</td><td id="end'+i+'1">'+endDate(o,1)+'</td></tr>').join('')
+if(!keepSchedule)$('schedule').innerHTML=data.map((o,i)=>'<tr><td>'+names[i]+'</td><td><input data-i="'+i+'" data-field="start" aria-label="'+names[i]+' 設計開始予定日" type=date min="0001-01-01" max="9998-12-31" value="'+o.start+'"></td><td><input data-i="'+i+'" data-field="days" aria-label="'+names[i]+' 設計作業日数" type=number required min=1 max=90 step=1 value="'+o.days+'"></td><td><input data-i="'+i+'" data-field="runStart" aria-label="'+names[i]+' 実施開始予定日" type=date min="0001-01-01" max="9998-12-31" value="'+o.runStart+'"></td><td><input data-i="'+i+'" data-field="runDays" aria-label="'+names[i]+' 実施作業日数" type=number required min=1 max=90 step=1 value="'+o.runDays+'"></td><td><input type=checkbox data-i="'+i+'" data-field="week" aria-label="'+names[i]+' 土日を除く" '+(o.week?'checked':'')+'></td><td id="end'+i+'0">'+endDate(o,0)+'</td><td id="end'+i+'1">'+endDate(o,1)+'</td></tr>').join('')
+$('planMode').value=modes[0];$('actualMode').value=modes[1]
+$('modeGuide').textContent='総件数150件の場合、'+(modes[0]==='left'?'予定残を149、147と入力すると、当日の予定は1件、2件になります。':'予定を1、2と入力すると、予定残は149件、147件になります。')+(modes[1]==='left'?'5件完了したら実績残に145を入力します。':'5件完了したら5を入力すると、残り145件と表示します。')
+for(let p=0;p<2;p++){
+let name=p?'実施':'設計'
+$( 'inputTitle'+(3*p)).textContent=name+(modes[0]==='left'?'（予定残）':'（予定）')
+$('inputTitle'+(3*p+1)).textContent=name+(modes[1]==='left'?'（実績残）':'（実績）')
+$('inputTitle'+(3*p+2)).textContent=name+'（残累計）'}
 $('targets').innerHTML=data.map((o,i)=>'<tr><td>'+names[i]+'</td>'+[0,1].map(j=>'<td><input type=number min=0 max=999999 step=1 id="t'+i+j+'" data-i="'+i+'" data-k="'+j+'" aria-label="'+names[i]+(j?' 実施総件数':' 設計総件数')+'" value="'+(o.targets?.[j]??'')+'"><small id="hint'+i+j+'"></small></td>').join('')+'</tr>').join('')
-$('jump').innerHTML=names.map((x,i)=>'<button data-jump="'+i+'">'+x+'</button>').join('')
+$('jump').innerHTML=[...selectedSprints].map(i=>'<button data-jump="'+i+'">'+names[i]+'</button>').join('')
+$('selectedLabel').textContent=selectedSprints.size===4?'全スプリント 合計':selectedSprints.size?'合計　'+[...selectedSprints].map(i=>'0'+(i+1)).join('・'):'選択なし'
 const grouped=new Map()
 active.forEach((days,i)=>days.forEach((day,d)=>{
+if(!selectedSprints.has(i))return
 if(!grouped.has(day))grouped.set(day,[])
 grouped.get(day).push({i,d})}))
 let keys=[...grouped.keys()].sort(),periods=[],shared=0
@@ -240,13 +352,42 @@ else periods.push({pair,first:n,last:n,count:1,id:firstInput(members[0].i,member
 }
 function stack(fn){return '<td>'+members.map(({i,d})=>'<div class="slot" data-owner="'+i+'">'+fn(i,d)+'</div>').join('')+'</td>'}
 let badges=stack((i,d)=>'<label for="'+firstInput(i,d)+'" style="--tone:'+['#247f82','#5364bf','#30719a','#745795'][i]+'">'+names[i]+'</label>')
-let fields=displayOrder.map(j=>stack((i,m)=>{let d=dayIndex(i,m,j);return d<0?'<small title="期間外">―</small>':'<input type=number min=0 max=999999 step=1 placeholder="–" id="'+cellId(i,d,j)+'" aria-label="'+names[i]+' '+date+[' 設計（予定）',' 実施（予定）',' 設計（実績）',' 実施（実績）'][j]+'" data-s="'+i+'" data-d="'+d+'" data-j="'+j+'" value="'+(data[i].r[d][colMap[j]]??'')+'">'})).join('')
-let remains=[0,1].map(j=>stack((i,m)=>{let d=dayIndex(i,m,j);return d<0?'<small title="期間外">―</small>':'<span id="r'+cellId(i,d,j)+'"></span>'})).join('')
-return '<tr data-date="'+key+'" class="'+(multi?'shared ':'')+(members.some(m=>m.d===0)?'begin':'')+'">'+badges+'<td class="'+(multi?'over':'')+'">'+date+(multi?'<small>'+members.length+'スプリント重複</small>':'')+'</td>'+fields+remains+'</tr>'
+let fields=displayOrder.map(j=>stack((i,m)=>{let d=dayIndex(i,m,j);return d<0?'<small title="期間外">―</small>':'<input type=number min=0 max=999999 step=1 placeholder="–" id="'+cellId(i,d,j)+'" aria-label="'+names[i]+' '+date+$('inputTitle'+(j%2*3+(j>=2?1:0))).textContent+'" data-s="'+i+'" data-d="'+d+'" data-j="'+j+'" value="'+(displayValue(data[i],d,j)??'')+'">'}))
+let remains=[0,1].map(j=>stack((i,m)=>{let d=dayIndex(i,m,j);return d<0?'<small title="期間外">―</small>':'<span id="r'+cellId(i,d,j)+'"></span>'}))
+return '<tr data-date="'+key+'" class="'+(multi?'shared ':'')+(members.some(m=>m.d===0)?'begin':'')+'">'+badges+'<td class="'+(multi?'over':'')+'">'+date+(multi?'<small>'+members.length+'スプリント重複</small>':'')+'</td>'+fields[0]+fields[1]+remains[0]+fields[2]+fields[3]+remains[1]+'</tr>'
 }).join('')
 $('sharedDays').innerHTML=shared?'<strong style="font-size:14px">重複 '+shared+' 日</strong>'+periods.map(p=>'<button data-go="'+p.id+'">'+p.pair+'　'+keys[p.first].replaceAll('-','/')+(p.count>1?' 〜 '+keys[p.last].replaceAll('-','/')+'（'+p.count+'日）':'')+'</button>').join(''):'<small>重複する作業日はありません。</small>'
+if(!selectedSprints.size){$('entries').innerHTML='<tr><td colspan="8" style="height:80px">表示するスプリントを選んでください。</td></tr>';$('sharedDays').innerHTML=''}
 refreshEntries();$('sheet').scrollTop=0}
-function refreshEntries(){
+function displayValue(o,d,j){
+let c=colMap[j],v=o.r[d][c]
+if(v==null||modes[j>=2?1:0]==='daily')return v
+let b=budget(o,j%2)
+if(!b.ok)return null
+return b.total-o.r.slice(0,d+1).reduce((sum,row)=>sum+(row[c]??0),0)}
+function setEntry(o,d,j,v){
+let c=colMap[j],p=j%2
+if(modes[j>=2?1:0]==='daily'){o.r[d][c]=v;return true}
+let b=budget(o,p)
+if(!b.ok||v!=null&&v>b.total)return false
+if(o.targets?.[p]==null){o.targets??=[null,null];o.targets[p]=b.total}
+let before=b.total-o.r.slice(0,d).reduce((sum,row)=>sum+(row[c]??0),0),old=o.r[d][c]??0
+let delta=v==null?null:before-v
+for(let z=d+1;z<o.r.length;z++)if(o.r[z][c]!=null){o.r[z][c]+=old-(delta??0);break}
+o.r[d][c]=delta;return true}
+for(let [i,id] of ['planMode','actualMode'].entries())$(id).onchange=()=>{modes[i]=$(id).value;let y=$('sheet').scrollTop;buildEntries();$('sheet').scrollTop=y;store()}
+function refreshTotals(){
+const selected=data.filter((_,i)=>selectedSprints.has(i))
+for(let j=0;j<2;j++){
+let items=selected.flatMap(o=>o.r.slice(0,duration(o,j))),plans=items.map(r=>r[j*2]).filter(v=>v!=null),actuals=items.map(r=>r[j*2+1]).filter(v=>v!=null)
+let budgets=selected.map(o=>budget(o,j)),sum=arr=>arr.reduce((a,b)=>a+b,0)
+let remaining=budgets.some(b=>b.ok)&&!selected.some((o,i)=>!budgets[i].ok&&o.r.slice(0,duration(o,j)).some(r=>r[j*2+1]!=null))?sum(budgets.map(b=>b.total))-sum(actuals):null
+let values=[plans.length?sum(plans):null,actuals.length?sum(actuals):null,remaining]
+values.forEach((v,k)=>$('count'+(j*3+k)).textContent=v==null?'–':v.toLocaleString('ja-JP'))
+}}
+
+function refreshEntries(editing=null){
+refreshTotals()
 let messages=[]
 data.forEach((o,i)=>[0,1].forEach(j=>{
 let {total,ok,planned,delta}=budget(o,j),gap=-1,after=false,remain=total,k=j*2+1
@@ -255,16 +396,25 @@ $('t'+i+j).placeholder='自動 '+planned
 
 hint.textContent='予定 '+planned+' 件'+(delta?' / '+(delta>0?'未配分 ':'超過 ')+Math.abs(delta):'')
 hint.className=delta?'issue':''
-for(let d=0;d<o.days;d++){
+if(!selectedSprints.has(i))return
+for(let d=0;d<duration(o,j);d++){
 let v=o.r[d][k],id=cellId(i,d,j)
+for(let j2 of [j,j+2]){
+let t=$(cellId(i,d,j2)),left=modes[j2>=2?1:0]==='left'
+t.disabled=left&&!ok;t.placeholder=t.disabled?'総数未設定':'–'
+t.max=left&&ok?total:999999;t.min=left?0:-999999
+let val=displayValue(o,d,j2)
+if(t!==editing&&t.value!==String(val??""))t.value=val??''
+t.title=left?'終了時点の残件数':'当日の件数'}
 if(v==null&&gap<0)gap=d
-if(gap<0)remain-=v
-else if(v!=null)after=true
-$('r'+id).textContent=ok&&gap<0?remain:'–'
+if(v!=null)remain-=v
+if(gap>=0&&v!=null)after=true
+$('r'+id).textContent=ok&&v!=null?remain:'–'
 $(cellId(i,d,j+2)).className=''
 }
 let label=names[i]+(j?' 実施':' 設計')
-if(after){$(cellId(i,gap,j+2)).className='gap';messages.push(label+'の'+(gap+1)+'日目が未入力のため、それ以降は集計されません。')}
+if(after){$(cellId(i,gap,j+2)).className='gap';messages.push(label+'の'+(gap+1)+'日目が未入力です。次の報告日に累計が反映されます。')}
+if(o.r.slice(0,duration(o,j)).some(r=>r[k-1]<0||r[k]<0))messages.push(label+'で残件数が前回より増えています。')
 if(ok&&remain<0)messages.push(label+'の実績が総件数を超えています。')
 }))
 $('bulkmsg').textContent=messages.join('　')}
@@ -272,15 +422,16 @@ $('sharedDays').onclick=e=>{let id=e.target.dataset.go;if(id){let t=$(id);$('she
 $('entries').onfocusin=e=>{let t=e.target;if(t.tagName!=='INPUT')return;t.closest('tr').querySelectorAll('.slot').forEach(x=>x.classList.toggle('lit',x.dataset.owner===t.dataset.s))}
 $('entries').onfocusout=e=>{e.target.closest('tr')?.querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'))}
 $('jump').onclick=e=>{let i=e.target.dataset.jump;if(i==null)return
-let el=$(firstInput(i,0));$('sheet').scrollTop+=el.getBoundingClientRect().top-$('sheet').getBoundingClientRect().top-48;el.focus({preventScroll:true})}
+let el=$(firstInput(i,0));$('sheet').scrollTop+=el.getBoundingClientRect().top-$('sheet').getBoundingClientRect().top-92;el.focus({preventScroll:true})}
 $('entries').oninput=e=>{
 let el=e.target,{s,d,j}=el.dataset
 if(!el.validity.valid){el.reportValidity();return}
-data[s].r[d][colMap[j]]=el.value===''?null:+el.value
-refreshEntries();store()}
-$('entries').onchange=e=>{let el=e.target,{s,d,j}=el.dataset;if(!el.validity.valid)el.value=data[s].r[d][colMap[j]]??''}
+if(!setEntry(data[s],+d,+j,el.value===''?null:+el.value))return
+if(data[s].targets?.[j%2]!=null)$('t'+s+(j%2)).value=data[s].targets[j%2]
+refreshEntries(el);store()}
+$('entries').onchange=e=>{let el=e.target,{s,d,j}=el.dataset;if(!el.validity.valid)el.value=displayValue(data[s],+d,+j)??''}
 $('entries').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault()
-let {s,d,j}=e.target.dataset;let next=$(cellId(s,+d+1,j))||$(cellId(+s+1,0,j))
+let {s,d,j}=e.target.dataset;let next=$(cellId(s,+d+1,j));if(!next){let following=[...selectedSprints].find(i=>i>+s);if(following!==undefined)next=$(cellId(following,0,j))}
 if(next){next.focus();next.select()}}
 $('entries').onpaste=e=>{
 let el=e.target;if(el.tagName!=='INPUT')return
@@ -298,11 +449,13 @@ if(r<0){alert('期間外のセルに値があります。期間外は空欄に�
 changes.push([r,column,+v])}
 if(!changes.length)return
 if(changes.some(([r,c,v])=>data[i].r[r][colMap[c]]!=null&&data[i].r[r][colMap[c]]!==v)&&!confirm(names[i]+' の入力済みの件数を上書きしますか？ 貼り付け元の空欄はスキップします。'))return
-changes.forEach(([r,c,v])=>{data[i].r[r][colMap[c]]=v;$(cellId(i,r,c)).value=v});refreshEntries();store()}
+let copy=JSON.parse(JSON.stringify(data[i]))
+for(let [r,c,v] of changes)if(!setEntry(copy,r,c,v)){alert('各工程の総件数を設定し、残件数には総件数以下の値を入力してください。');return}
+data[i]=copy;for(let p=0;p<2;p++)$('t'+i+p).value=copy.targets?.[p]??'';refreshEntries();store()}
 $('targets').oninput=e=>{
 let t=e.target,{i,k}=t.dataset
 if(!t.validity.valid){t.reportValidity();return}
-data[i].targets??=[null,null];data[i].targets[k]=t.value===''?null:+t.value;spread(data[i],+k);data[i].r.slice(0,data[i].days).forEach((r,d)=>$(cellId(i,d,k)).value=r[k*2]??'');refreshEntries();store()}
+data[i].targets??=[null,null];data[i].targets[k]=t.value===''?null:+t.value;spread(data[i],+k);refreshEntries();store()}
 $('targets').onchange=e=>{let t=e.target,{i,k}=t.dataset;if(!t.validity.valid)t.value=data[i].targets?.[k]??''}
 $('targets').onpaste=e=>{
 let t=e.target;if(t.tagName!=='INPUT')return
@@ -329,6 +482,59 @@ $('clearPanel').hidden=true;buildEntries();store()}
 $('tabs').onclick=e=>{if(e.target.dataset.i!=null){idx=+e.target.dataset.i;show()}}
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));a.download='sprint01-04.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('load').onclick=()=>$('file').click()
-$('file').onchange=async e=>{try{let a=parseConfig(JSON.parse(await e.target.files[0].text()));if(confirm('4スプリントのデータを読み込んだ内容で置き換えますか？')){({data,jp,closed}=a);idx=-1;show();store()}}catch{alert('保存したJSONファイルを選択してください。')}e.target.value=''}
+$('file').onchange=async e=>{try{let a=parseConfig(JSON.parse(await e.target.files[0].text()));if(confirm('予実・日程・イベントを読み込んだ内容で置き換えますか？ イベントのない旧形式の場合は一覧が空になります。')){({data,jp,closed,events,modes}=a);idx=-1;show();store()}}catch{alert('保存したJSONファイルを選択してください。')}e.target.value=''}
+function escapeEvent(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
+function eventGroups(keys,X){
+let dates=keys.filter(x=>!x.startsWith('~')),groups=[]
+for(let id of events.map((e,i)=>i).sort((a,b)=>events[a].date.localeCompare(events[b].date))){
+let day=events[id].date
+if(!dates.length||day<dates[0]||day>dates.at(-1))continue
+let i=dates.findIndex(x=>x>=day),x=dates[i]===day?X(i+1):X(i+(Date.parse(day)-Date.parse(dates[i-1]))/(Date.parse(dates[i])-Date.parse(dates[i-1])))
+let last=groups.at(-1)
+if(!last||x-last.x>=36){last={x,ids:[],xs:[]};groups.push(last)}
+last.ids.push(id);if(!last.xs.includes(x))last.xs.push(x)
+}
+return groups}
+const panel=$('eventPanel')
+function popup(title,html){
+$('eventHeading').textContent=title;$('eventContent').innerHTML=html
+if(!panel.open)panel.showModal()
+panel.scrollTop=0
+}
+function listEvents(ids){
+let all=!ids
+ids=ids||events.map((e,i)=>i)
+ids.sort((a,b)=>events[a].date.localeCompare(events[b].date))
+let rows=ids.map(id=>{
+let e=events[id]
+return '<div class="record"><div class="row"><time>'+escapeEvent(e.date)+'</time><span class="tag">'+escapeEvent(e.scope)+'</span>'+(e.demo?'<small>入力例</small>':'')+'</div><h3>'+escapeEvent(e.title)+'</h3><p>'+escapeEvent(e.note)+'</p><div class="row"><button data-edit="'+id+'">編集</button><button class="danger" data-del="'+id+'">削除</button></div></div>'
+}).join('')
+popup(all?'イベント一覧（'+ids.length+'件）':'イベント詳細', (rows||'<p>イベントはまだ登録されていません。</p>')+'<div class="row" style="margin-top:14px">'+(!all?'<button data-events="all">一覧へ</button>':events.some(e=>e.demo)?'<button data-events="clean">入力例をすべて削除</button>':'')+'<button class="primary push" data-events="add">イベントを追加</button></div>')
+}
+function editEvent(id){
+let e=events[id]||{date:'',scope:'全体',title:'',note:''}
+popup(id<0?'イベントを追加':'イベントを編集','<form id="evtForm"><label>日付<input id="evtDate" type="date" required min="0001-01-01" max="9999-12-31" value="'+e.date+'"></label><label>対象<select id="evtScope">'+scopes.map(x=>'<option '+(x===e.scope?'selected':'')+'>'+x+'</option>').join('')+'</select></label><label>イベント名<input id="evtTitle" required maxlength="100" placeholder="例　テスト環境の復旧" value="'+escapeEvent(e.title)+'"></label><label>内容・進捗への影響（任意）<textarea id="evtNote" maxlength="2000">'+escapeEvent(e.note)+'</textarea></label><div class="row"><button type="button" data-events="all">キャンセル</button><button type="submit" class="primary push">保存</button></div></form>')
+$('evtForm').onsubmit=ev=>{
+ev.preventDefault()
+let item={date:$('evtDate').value,scope:$('evtScope').value,title:$('evtTitle').value.trim(),note:$('evtNote').value.trim()}
+if(!validEvent(item)){alert('日付とイベント名を確認してください。');return}
+if(id<0)events.push(item);else events[id]=item
+store();panel.close();if(idx===-1)draw()
+}}
+$('closeEvent').onclick=()=>panel.close()
+$('plot').onclick=e=>{let b=e.target.closest('[data-ids]');if(b)listEvents(b.dataset.ids.split(',').map(Number))}
+function eventAction(e){
+let button=e.target.closest('button')
+if(!button)return
+let {events:act,edit,del}=button.dataset
+if(act==='add')return editEvent(-1)
+if(act==='all')return listEvents()
+if(edit!=null)return editEvent(+edit)
+if(act==='clean'&&confirm('入力例と表示されているイベントのみを削除しますか？'))events=events.filter(x=>!x.demo)
+else if(del!=null&&confirm('「'+events[del].title+'」を削除しますか？'))events.splice(+del,1)
+else return
+store();if(idx===-1)draw();listEvents()
+}
+for(let id of ['eventTools','eventBar','eventContent'])$(id).onclick=eventAction
 show()
 </script></html>
